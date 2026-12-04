@@ -139,7 +139,7 @@ export default function MyPosts() {
                   <Text style={styles.emptyCtaText}>Create your first post</Text>
                 </TouchableOpacity>
               </View>
-            ) : null
+            ) : undefined
           }
         />
       )}

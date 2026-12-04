@@ -164,8 +164,13 @@ export const UserService = {
     if (data.preferredCityId !== undefined) form.append('preferredCityId', data.preferredCityId);
     if (data.password) form.append('password', data.password);
     if (data.avatarUri) {
-      const filename = data.avatarUri.split('/').pop() ?? 'avatar.jpg';
-      form.append('avatar', { uri: data.avatarUri, type: data.avatarMimeType ?? 'image/jpeg', name: filename } as any);
+      const mime = data.avatarMimeType && /image\/(jpeg|jpg|png|webp)/i.test(data.avatarMimeType)
+        ? data.avatarMimeType.toLowerCase()
+        : 'image/jpeg';
+      const ext = mime.includes('png') ? 'png' : mime.includes('webp') ? 'webp' : 'jpg';
+      const rawName = data.avatarUri.split('/').pop()?.split('?')[0] ?? `avatar.${ext}`;
+      const filename = /\.(jpe?g|png|webp)$/i.test(rawName) ? rawName : `${rawName.replace(/\.[^.]+$/, '')}.${ext}`;
+      form.append('avatar', { uri: data.avatarUri, type: mime === 'image/jpg' ? 'image/jpeg' : mime, name: filename } as any);
     }
 
     const res = await fetchApi<ApiResponse<ProfileApiData> & { token?: string }>('/user/profile', {

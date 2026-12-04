@@ -236,7 +236,7 @@ export default function GlobalSearch() {
           contentContainerStyle={styles.results}
           showsVerticalScrollIndicator={false}
           data={[]}
-          renderItem={null}
+          renderItem={undefined}
           keyExtractor={() => ''}
           ListHeaderComponent={
             <>

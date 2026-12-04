@@ -70,7 +70,7 @@ export default function MyReturns() {
           showsVerticalScrollIndicator={false}
           renderItem={renderItem}
           refreshControl={
-            <RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={Colors.gold} />
+            <RefreshControl refreshing={isRefetching} onRefresh={() => { refetch(); }} tintColor={Colors.gold} />
           }
           ListEmptyComponent={
             <View style={styles.empty}>

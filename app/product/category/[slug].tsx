@@ -155,7 +155,7 @@ export default function CategoryPage() {
             <View style={{ padding: Spacing.md, alignItems: 'center' }}>
               <ActivityIndicator color={Colors.gold} />
             </View>
-          ) : null}
+          ) : undefined}
           ListEmptyComponent={
             <View style={{ padding: Spacing.xl, alignItems: 'center' }}>
               <Text style={{ fontSize: 48 }}>🖼️</Text>

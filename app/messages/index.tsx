@@ -270,10 +270,10 @@ export default function Messages() {
                 })}
                 {filtered.length > 0 && <Text style={[styles.sectionLabel, { marginTop: Spacing.md }]}>Conversations</Text>}
               </View>
-            ) : null
+            ) : undefined
           }
           ListEmptyComponent={
-            peopleResults.length > 0 || searching ? null : (
+            peopleResults.length > 0 || searching ? undefined : (
               <Text style={styles.emptyText}>{query ? 'No matches found.' : 'No conversations yet.'}</Text>
             )
           }

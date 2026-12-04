@@ -144,7 +144,7 @@ export default function Browse() {
               <View style={styles.center}>
                 <ActivityIndicator color={Colors.gold} size="large" />
               </View>
-            ) : null
+            ) : undefined
           }
           ListEmptyComponent={
             !loading ? (
@@ -152,12 +152,12 @@ export default function Browse() {
                 <Text style={styles.emptyTitle}>No products found</Text>
                 <Text style={styles.emptyText}>Try a different search or category</Text>
               </View>
-            ) : null
+            ) : undefined
           }
           ListFooterComponent={
             loading && products.length > 0 ? (
               <ActivityIndicator color={Colors.gold} style={{ padding: Spacing.lg }} />
-            ) : null
+            ) : undefined
           }
         />
       )}

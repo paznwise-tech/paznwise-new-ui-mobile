@@ -63,7 +63,7 @@ export default function MerchandiseRoyalties() {
           contentContainerStyle={{ padding: Spacing.md, paddingBottom: 100 }}
           renderItem={renderItem}
           refreshControl={
-            <RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={Colors.gold} />
+            <RefreshControl refreshing={isRefetching} onRefresh={() => { refetch(); }} tintColor={Colors.gold} />
           }
           ListHeaderComponent={
             royalties.length > 0 ? (
@@ -71,7 +71,7 @@ export default function MerchandiseRoyalties() {
                 <Text style={styles.totalLabel}>Total earned from merchandise</Text>
                 <Text style={styles.totalValue}>₹{total.toLocaleString('en-IN')}</Text>
               </View>
-            ) : null
+            ) : undefined
           }
           ListEmptyComponent={
             <View style={styles.empty}>

@@ -118,7 +118,7 @@ export default function SellerReviews() {
           renderItem={renderItem}
           keyboardShouldPersistTaps="handled"
           refreshControl={
-            <RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={Colors.gold} />
+            <RefreshControl refreshing={isRefetching} onRefresh={() => { refetch(); }} tintColor={Colors.gold} />
           }
           ListEmptyComponent={
             <View style={styles.empty}>

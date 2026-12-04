@@ -585,7 +585,7 @@ const styles = StyleSheet.create({
   pillSearchText: { ...Typography.body, fontSize: 13, color: Colors.creamDim },
   hero: { position: 'relative', height: 220, marginTop: Spacing.md },
   heroImg: { width: '100%', height: 220 },
-  heroOverlay: { ...StyleSheet.absoluteFillObject },
+  heroOverlay: { ...StyleSheet.absoluteFill },
   heroContent: { position: 'absolute', bottom: Spacing.lg, left: Spacing.lg, right: Spacing.lg },
   heroEyebrow: { ...Typography.label, fontSize: 10, color: '#CFEDE2', marginBottom: 4 },
   heroTitle: { ...Typography.display, fontSize: 22, lineHeight: 26, color: '#FFFFFF', marginBottom: 4 },

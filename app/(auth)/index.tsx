@@ -1,6 +1,6 @@
 // Onboarding — 3 slides showcasing Indian art heritage
 import { useState, useRef } from 'react';
-import { View, Text, StyleSheet, Dimensions, FlatList, TouchableOpacity, ViewToken } from 'react-native';
+import { View, Text, StyleSheet, Dimensions, FlatList, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Colors, Typography, Spacing } from '@/constants/theme';
@@ -38,7 +38,7 @@ export default function Onboarding() {
   const [active, setActive] = useState(0);
   const listRef = useRef<FlatList>(null);
 
-  const onViewable = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
+  const onViewable = useRef(({ viewableItems }: { viewableItems: Array<{ index?: number | null }> }) => {
     if (viewableItems[0]) setActive(viewableItems[0].index ?? 0);
   }).current;
 
@@ -109,8 +109,8 @@ export default function Onboarding() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.bg },
   slide: { width, height },
-  bg: { ...StyleSheet.absoluteFillObject },
-  overlay: { ...StyleSheet.absoluteFillObject },
+  bg: { ...StyleSheet.absoluteFill },
+  overlay: { ...StyleSheet.absoluteFill },
   content: {
     position: 'absolute',
     bottom: 0, left: 0, right: 0,

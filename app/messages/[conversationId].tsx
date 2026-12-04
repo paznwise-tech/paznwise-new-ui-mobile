@@ -400,7 +400,7 @@ export default function ChatScreen() {
             onEndReached={loadMore}
             onEndReachedThreshold={0.3}
             ListEmptyComponent={<Text style={styles.emptyText}>Say hi 👋</Text>}
-            ListFooterComponent={loadingMore ? <ActivityIndicator color={Colors.gold} style={{ marginVertical: Spacing.md }} /> : null}
+            ListFooterComponent={loadingMore ? <ActivityIndicator color={Colors.gold} style={{ marginVertical: Spacing.md }} /> : undefined}
           />
         )}
 

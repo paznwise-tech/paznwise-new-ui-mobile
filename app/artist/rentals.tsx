@@ -219,7 +219,7 @@ export default function ArtistRentals() {
           contentContainerStyle={{ padding: Spacing.md, paddingBottom: 100 }}
           renderItem={renderItem}
           refreshControl={
-            <RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={Colors.gold} />
+            <RefreshControl refreshing={isRefetching} onRefresh={() => { refetch(); }} tintColor={Colors.gold} />
           }
           ListEmptyComponent={
             <View style={styles.empty}>

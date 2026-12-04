@@ -1,9 +1,9 @@
 import { useState, useCallback, useMemo } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, Alert } from 'react-native';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import { FullPhotoModal } from '@/components/ui/FullPhotoModal';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
 import { GoldButton } from '@/components/ui/GoldButton';
 import { useUser } from '@/context/AppContext';
@@ -19,6 +19,13 @@ const ROLE_LABELS: Record<Role, string> = {
   ORGANIZER: 'Organizer',
 };
 
+function normalizeMobilePhone(raw?: string | null): string {
+  const digits = (raw ?? '').replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
+  return digits.slice(0, 10);
+}
+
 export default function EditProfile() {
   const { user, updateUserProfile, logout, loadProfile } = useUser();
 
@@ -27,7 +34,7 @@ export default function EditProfile() {
   const [bio, setBio] = useState(user.bio);
   const [role, setRole] = useState<Role | ''>((user.role as Role) || '');
   // Accepted by PUT /user/profile all along, but the form never offered them.
-  const [phone, setPhone] = useState(user.phone ?? '');
+  const [phone, setPhone] = useState(() => normalizeMobilePhone(user.phone));
   const [cityId, setCityId] = useState(user.cityId ?? '');
   const [citySearch, setCitySearch] = useState('');
   const [password, setPassword] = useState('');
@@ -67,9 +74,14 @@ export default function EditProfile() {
   }, []);
 
   const handleSave = useCallback(async () => {
+    const trimmedName = name.trim();
+    if (!trimmedName || trimmedName.length < 2) {
+      setError('Please enter a name (at least 2 characters).');
+      return;
+    }
+    const cleanPhone = phone.trim() ? normalizeMobilePhone(phone) : '';
     // Mirrors the server's rules so a bad value is caught before the request.
-    const digits = phone.replace(/\D/g, '');
-    if (phone.trim() && digits.length !== 10) {
+    if (phone.trim() && cleanPhone.length !== 10) {
       setError('Please enter a 10-digit phone number, or leave it blank.');
       return;
     }
@@ -84,14 +96,15 @@ export default function EditProfile() {
     setSaving(true);
     setError('');
     try {
+      const roleChanged = Boolean(role && role !== (user.role ?? ''));
       const updated = await UserService.updateProfile({
-        name,
-        username,
-        bio,
-        phone,
+        name: trimmedName,
+        username: username.trim(),
+        bio: bio.trim(),
+        phone: cleanPhone,
         preferredCityId: cityId,
         ...(password ? { password } : {}),
-        ...(role ? { role } : {}),
+        ...(roleChanged ? { role } : {}),
         ...(avatarUri ? { avatarUri, avatarMimeType: avatarMime } : {}),
       });
       updateUserProfile(updated);
@@ -105,7 +118,7 @@ export default function EditProfile() {
     } finally {
       setSaving(false);
     }
-  }, [name, username, bio, role, phone, cityId, password, confirm, avatarUri, avatarMime, updateUserProfile, loadProfile]);
+  }, [name, username, bio, role, user.role, phone, cityId, password, confirm, avatarUri, avatarMime, updateUserProfile, loadProfile]);
 
   const handleDelete = useCallback(() => {
     Alert.alert(
@@ -141,15 +154,13 @@ export default function EditProfile() {
         {/* Avatar picker */}
         <View style={styles.avatarSection}>
           <TouchableOpacity style={styles.avatarWrapper} onPress={pickImage} onLongPress={() => setPhotoVisible(true)} delayLongPress={300} activeOpacity={0.8}>
-            {displayAvatar ? (
-              <Image source={{ uri: displayAvatar }} style={styles.avatar} contentFit="cover" />
-            ) : (
-              <View style={[styles.avatar, styles.avatarPlaceholder]}>
-                <Text style={styles.avatarInitial}>
-                  {user.name?.charAt(0)?.toUpperCase() || '?'}
-                </Text>
-              </View>
-            )}
+            <RemoteImage
+              uri={displayAvatar}
+              kind="avatar"
+              seed={user.name || user.username || 'User'}
+              style={styles.avatar}
+              contentFit="cover"
+            />
             <View style={styles.editAvatarBtn}>
               <Text style={styles.editAvatarIcon}>✎</Text>
             </View>

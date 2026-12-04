@@ -72,7 +72,7 @@ function RootNavigator() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: Colors.bg }}>
-        <StatusBar style="dark" backgroundColor={Colors.bg} />
+        <StatusBar style="dark" />
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: Colors.bg } }}>
           {/* Signed out. Declared before (tabs) deliberately: both groups own
               the root path, so while this is mounted `/` resolves to the
@@ -166,7 +166,7 @@ function RootNavigator() {
             rather than an arbitrary timer. */}
         {status === 'loading' && (
           <View style={[StyleSheet.absoluteFill, { backgroundColor: '#FFFFFF', justifyContent: 'center', alignItems: 'center', zIndex: 9999 }]}>
-            <StatusBar style="dark" backgroundColor="#FFFFFF" />
+            <StatusBar style="dark" />
             <LottieView
               source={require('../assets/splash.json')}
               autoPlay

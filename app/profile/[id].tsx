@@ -361,7 +361,7 @@ const styles = StyleSheet.create({
   postRow: { gap: Spacing.xs, marginBottom: Spacing.xs },
   postTile: { width: POST_SIZE, height: POST_SIZE, borderRadius: Radius.md, overflow: 'hidden', position: 'relative' },
   postImage: { width: '100%', height: '100%' },
-  postOverlay: { ...StyleSheet.absoluteFillObject, justifyContent: 'flex-end', padding: Spacing.xs },
+  postOverlay: { ...StyleSheet.absoluteFill, justifyContent: 'flex-end', padding: Spacing.xs },
   postMeta: { flexDirection: 'row', gap: Spacing.sm },
   postMetaText: { ...Typography.caption, fontSize: 10, color: '#fff' },
   aboutSection: { paddingHorizontal: Spacing.md, gap: Spacing.md },
