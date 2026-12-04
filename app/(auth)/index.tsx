@@ -52,7 +52,7 @@ export default function Onboarding() {
 
   return (
     <View style={styles.container}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
 
       <FlatList
         ref={listRef}
@@ -67,8 +67,8 @@ export default function Onboarding() {
           <View style={styles.slide}>
             <Image source={{ uri: item.img }} style={styles.bg} contentFit="cover" />
             <LinearGradient
-              colors={['rgba(13,27,42,0.2)', 'rgba(13,27,42,0.6)', Colors.bg]}
-              locations={[0, 0.5, 1]}
+              colors={['rgba(255,255,255,0.1)', 'rgba(255,255,255,0.88)', Colors.bg]}
+              locations={[0, 0.55, 1]}
               style={styles.overlay}
             />
           </View>

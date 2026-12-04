@@ -29,12 +29,12 @@ export const GoldButton = React.memo(function GoldButton({
         activeOpacity={0.8}
       >
         <LinearGradient
-          colors={['#E8C97A', '#C9A84C', '#A8883A']}
+          colors={['#7C3AED', '#6D28D9']}
           start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
           style={[styles.gradient, { height }]}
         >
           {loading
-            ? <ActivityIndicator color={Colors.bg} size="small" />
+            ? <ActivityIndicator color="#FFFFFF" size="small" />
             : <Text style={[styles.filledLabel, { fontSize }]}>{label}</Text>
           }
         </LinearGradient>
@@ -79,8 +79,8 @@ const styles = StyleSheet.create({
   },
   filledLabel: {
     ...Typography.bodyBold,
-    color: Colors.bg,
-    letterSpacing: 0.5,
+    color: '#FFFFFF',
+    letterSpacing: 0.3,
   },
   outline: {
     borderRadius: Radius.full,

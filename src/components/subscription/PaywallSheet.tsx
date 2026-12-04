@@ -77,11 +77,11 @@ const styles = StyleSheet.create({
     textAlign: 'center', marginTop: Spacing.sm, lineHeight: 20,
   },
   primary: {
-    backgroundColor: Colors.gold, borderRadius: Radius.md,
+    backgroundColor: Colors.primary, borderRadius: Radius.full,
     paddingVertical: Spacing.md, alignItems: 'center',
     alignSelf: 'stretch', marginTop: Spacing.lg,
   },
-  primaryText: { ...Typography.bodyBold, fontSize: 15, color: Colors.bg },
+  primaryText: { ...Typography.bodyBold, fontSize: 15, color: '#FFFFFF' },
   secondary: { paddingVertical: Spacing.md },
   secondaryText: { ...Typography.caption, fontSize: 13, color: Colors.creamDim },
 });

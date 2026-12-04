@@ -499,7 +499,7 @@ export default function CheckoutScreen() {
                   disabled={!couponCode.trim() || applyingCoupon}
                 >
                   {applyingCoupon ? (
-                    <ActivityIndicator size="small" color="#0D1B2A" />
+                    <ActivityIndicator size="small" color="#FFFFFF" />
                   ) : (
                     <Text style={styles.applyCouponBtnText}>Apply</Text>
                   )}
@@ -533,7 +533,7 @@ export default function CheckoutScreen() {
           </View>
 
           {/* Order Summary */}
-          <LinearGradient colors={['#1C2F45', '#152236']} style={styles.summaryCard}>
+          <LinearGradient colors={[Colors.creamSurface, Colors.bgElevated]} style={styles.summaryCard}>
             <Text style={styles.summaryTitle}>Price Details</Text>
             <View style={styles.summaryRow}>
               <Text style={styles.summaryKey}>Subtotal</Text>
@@ -776,7 +776,7 @@ const styles = StyleSheet.create({
   saveBtnText: {
     ...Typography.bodyBold,
     fontSize: 13,
-    color: '#0D1B2A',
+    color: '#FFFFFF',
   },
   payRow: { gap: Spacing.sm, marginTop: Spacing.sm },
   payOption: {
@@ -842,7 +842,7 @@ const styles = StyleSheet.create({
   applyCouponBtnText: {
     ...Typography.bodyBold,
     fontSize: 13,
-    color: '#0D1B2A',
+    color: '#FFFFFF',
   },
   appliedCouponBox: {
     flexDirection: 'row',

@@ -9,7 +9,7 @@ interface BrandLogoProps {
   textColor?: string;
 }
 
-export function BrandLogo({ size = 36, color = '#9DE7D7', textColor = '#FFFFFF' }: BrandLogoProps) {
+export function BrandLogo({ size = 32, color = '#231F20', textColor = '#231F20' }: BrandLogoProps) {
   return (
     <View style={styles.container}>
       <Svg width={size} height={size} viewBox="0 0 100 100" fill="none">

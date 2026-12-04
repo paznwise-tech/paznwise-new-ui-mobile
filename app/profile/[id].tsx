@@ -148,7 +148,7 @@ export default function PublicProfile() {
 
       <ScrollView contentContainerStyle={{ paddingBottom: 100 }} showsVerticalScrollIndicator={false}>
         {/* Profile header */}
-        <LinearGradient colors={['#1C2F45', Colors.bg]} style={styles.profileHeader}>
+        <LinearGradient colors={[Colors.creamSurface, Colors.bg]} style={styles.profileHeader}>
           <TouchableOpacity activeOpacity={0.9} onLongPress={() => setPhotoVisible(true)} delayLongPress={300}>
             {profile.avatar ? (
               <Image source={{ uri: profile.avatar }} style={styles.avatar} contentFit="cover" />
@@ -256,7 +256,7 @@ export default function PublicProfile() {
                     </View>
                   )}
                   <LinearGradient
-                    colors={['transparent', 'rgba(13,27,42,0.7)']}
+                    colors={['transparent', 'rgba(17,24,39,0.58)']}
                     style={styles.postOverlay}
                   >
                     <View style={styles.postMeta}>

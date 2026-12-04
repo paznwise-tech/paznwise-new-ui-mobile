@@ -33,7 +33,7 @@ export default function SellIntro() {
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 120 }}>
         {/* Hero */}
-        <LinearGradient colors={['#1C3A58', '#0D1B2A']} style={styles.hero}>
+        <LinearGradient colors={[Colors.creamSurface, Colors.mint]} style={styles.hero}>
           <View style={styles.heroGoldLine} />
           <Text style={styles.heroTitle}>List your artwork.{'\n'}Reach thousands of collectors.</Text>
           <View style={styles.statsRow}>

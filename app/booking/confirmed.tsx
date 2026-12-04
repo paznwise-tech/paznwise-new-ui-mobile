@@ -41,7 +41,7 @@ export default function BookingConfirmed() {
           </Text>
         </View>
 
-        <LinearGradient colors={['#1C2F45', '#152236']} style={styles.detailCard}>
+        <LinearGradient colors={[Colors.creamSurface, Colors.bgElevated]} style={styles.detailCard}>
           <View style={styles.goldLine} />
           {rows.map(([k, v]) => (
             <View key={k} style={styles.detailRow}>

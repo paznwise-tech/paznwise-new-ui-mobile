@@ -57,7 +57,7 @@ export default function EventDetail() {
         <View style={styles.hero}>
           <Image source={{ uri: bannerUri }} style={styles.heroImg} contentFit="cover" transition={300} />
           <LinearGradient
-            colors={['rgba(13,27,42,0.5)', 'transparent', 'rgba(13,27,42,0.92)']}
+            colors={['rgba(17,24,39,0.22)', 'transparent', 'rgba(17,24,39,0.55)']}
             style={StyleSheet.absoluteFill}
           />
           <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
@@ -214,15 +214,15 @@ const styles = StyleSheet.create({
   backBtn: {
     position: 'absolute', top: 52, left: Spacing.md,
     width: 38, height: 38, borderRadius: 19,
-    backgroundColor: 'rgba(13,27,42,0.7)',
+    backgroundColor: 'rgba(255,255,255,0.92)',
     alignItems: 'center', justifyContent: 'center',
   },
   backIcon: { color: Colors.cream, fontSize: 18 },
   catBadge: {
     position: 'absolute', top: 52, right: Spacing.md,
     paddingHorizontal: Spacing.sm, paddingVertical: 4,
-    backgroundColor: Colors.gold + '22', borderWidth: 1, borderColor: Colors.gold,
-    borderRadius: Radius.sm,
+    backgroundColor: 'rgba(255,255,255,0.92)',
+    borderRadius: Radius.full,
   },
   catBadgeText: { ...Typography.label, fontSize: 9, color: Colors.gold },
   registeredBadge: {

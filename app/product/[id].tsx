@@ -218,7 +218,7 @@ export default function ProductDetail() {
           </ScrollView>
 
           <LinearGradient
-            colors={['rgba(13,27,42,0.6)', 'transparent', 'rgba(13,27,42,0.4)']}
+            colors={['rgba(17,24,39,0.28)', 'transparent', 'rgba(17,24,39,0.45)']}
             style={StyleSheet.absoluteFill}
             pointerEvents="none"
           />
@@ -575,10 +575,10 @@ export default function ProductDetail() {
 const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   heroWrap: { width, height: 380, position: 'relative', overflow: 'hidden' },
-  backBtn: { position: 'absolute', top: 52, left: Spacing.md, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(13,27,42,0.7)', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Colors.border },
+  backBtn: { position: 'absolute', top: 52, left: Spacing.md, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.92)', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Colors.border },
   backIcon: { color: Colors.cream, fontSize: 18 },
   actions: { position: 'absolute', top: 52, right: Spacing.md, gap: Spacing.sm },
-  actionBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(13,27,42,0.7)', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Colors.border },
+  actionBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.92)', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Colors.border },
   actionIcon: { fontSize: 16 },
   statusBadges: { position: 'absolute', top: 52, left: Spacing.xl + 40, flexDirection: 'row', gap: Spacing.xs },
   badge: { paddingHorizontal: Spacing.sm, paddingVertical: 4, borderRadius: Radius.sm, borderWidth: 1, borderColor: Colors.border },
@@ -587,8 +587,8 @@ const styles = StyleSheet.create({
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.4)' },
   dotActive: { width: 18, backgroundColor: Colors.gold },
   imgCounter: { position: 'absolute', top: 52, left: 0, right: 0, alignItems: 'center' },
-  imgCounterText: { ...Typography.label, fontSize: 9, color: 'rgba(255,255,255,0.7)' },
-  priceOverlay: { position: 'absolute', bottom: Spacing.md, right: Spacing.md, backgroundColor: 'rgba(13,27,42,0.85)', padding: Spacing.md, borderRadius: Radius.md, borderWidth: 1, borderColor: Colors.borderGold },
+  imgCounterText: { ...Typography.label, fontSize: 9, color: 'rgba(255,255,255,0.85)' },
+  priceOverlay: { position: 'absolute', bottom: Spacing.md, right: Spacing.md, backgroundColor: 'rgba(255,255,255,0.95)', padding: Spacing.md, borderRadius: Radius.lg, borderWidth: 1, borderColor: Colors.border },
   priceLabel: { ...Typography.label, fontSize: 9, color: Colors.creamDim },
   price: { ...Typography.display, fontSize: 22, color: Colors.gold },
   comparePrice: { ...Typography.caption, fontSize: 12, textDecorationLine: 'line-through' },
@@ -662,7 +662,7 @@ const styles = StyleSheet.create({
   bottomPrice: { ...Typography.bodyBold, fontSize: 22, color: Colors.gold },
   bottomShipping: { ...Typography.caption, fontSize: 11 },
   bottomBtns: { flexDirection: 'row', gap: Spacing.sm },
-  modalOverlay: { flex: 1, backgroundColor: 'rgba(13,27,42,0.85)', justifyContent: 'center', alignItems: 'center', padding: Spacing.lg },
+  modalOverlay: { flex: 1, backgroundColor: 'rgba(17,24,39,0.55)', justifyContent: 'center', alignItems: 'center', padding: Spacing.lg },
   modalContent: { width: '100%', maxWidth: 340, backgroundColor: Colors.bgCard, borderRadius: Radius.xl, padding: Spacing.lg, alignItems: 'center', borderWidth: 1, borderColor: Colors.borderGold, ...Shadow.card },
   modalGoldLine: { width: 40, height: 3, backgroundColor: Colors.gold, borderRadius: 2, marginBottom: Spacing.md },
   modalSuccessIcon: { fontSize: 32, color: Colors.gold, marginBottom: Spacing.sm, fontWeight: 'bold' },

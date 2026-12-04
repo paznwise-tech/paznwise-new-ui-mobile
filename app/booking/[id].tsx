@@ -176,7 +176,7 @@ export default function BookDetail() {
         {/* Hero */}
         <View style={styles.heroWrap}>
           <Image source={{ uri: performer.img }} style={styles.heroImg} contentFit="cover" />
-          <LinearGradient colors={['rgba(13,27,42,0.5)', 'transparent', 'rgba(13,27,42,0.6)']} style={StyleSheet.absoluteFill} />
+          <LinearGradient colors={['rgba(17,24,39,0.22)', 'transparent', 'rgba(17,24,39,0.45)']} style={StyleSheet.absoluteFill} />
           <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
             <Text style={styles.backIcon}>←</Text>
           </TouchableOpacity>
@@ -370,9 +370,9 @@ export default function BookDetail() {
 const styles = StyleSheet.create({
   heroWrap: { height: 260, position: 'relative' },
   heroImg: { width: '100%', height: '100%' },
-  backBtn: { position: 'absolute', top: 52, left: Spacing.md, width: 38, height: 38, borderRadius: 19, backgroundColor: 'rgba(13,27,42,0.7)', alignItems: 'center', justifyContent: 'center' },
+  backBtn: { position: 'absolute', top: 52, left: Spacing.md, width: 38, height: 38, borderRadius: 19, backgroundColor: 'rgba(255,255,255,0.92)', alignItems: 'center', justifyContent: 'center' },
   backIcon: { color: Colors.cream, fontSize: 18 },
-  typeBadge: { position: 'absolute', top: 52, right: Spacing.md, paddingHorizontal: Spacing.sm, paddingVertical: 4, backgroundColor: Colors.gold + '22', borderWidth: 1, borderColor: Colors.gold, borderRadius: Radius.sm },
+  typeBadge: { position: 'absolute', top: 52, right: Spacing.md, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: Radius.full },
   typeBadgeText: { ...Typography.label, fontSize: 9, color: Colors.gold },
   content: { padding: Spacing.md, gap: Spacing.md },
   performerStrip: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, backgroundColor: Colors.bgCard, borderRadius: Radius.lg, padding: Spacing.md, borderWidth: 1, borderColor: Colors.border },

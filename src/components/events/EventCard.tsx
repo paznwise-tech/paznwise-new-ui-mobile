@@ -1,7 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
 import { RemoteImage } from '@/components/ui/RemoteImage';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Typography, Radius, Spacing } from '@/constants/theme';
 import { Event } from '@/types';
 
@@ -24,20 +23,20 @@ export const EventCard = React.memo(function EventCard({ item, onPress, horizont
     >
       <View style={styles.imageWrap}>
         <RemoteImage uri={item.img} style={styles.image} contentFit="cover" transition={300} />
-        <LinearGradient colors={['transparent', 'rgba(13,27,42,0.95)']} style={styles.gradient} />
         <View style={styles.badge}>
           <Text style={styles.badgeText}>{item.category}</Text>
         </View>
-        <View style={styles.overlay}>
-          <Text style={styles.title} numberOfLines={2}>{item.title}</Text>
-          <View style={styles.meta}>
-            <Text style={styles.metaText}>📅 {item.date}</Text>
-            <Text style={styles.metaText}>📍 {item.city}</Text>
+      </View>
+      <View style={styles.info}>
+        <Text style={styles.title} numberOfLines={2}>{item.title}</Text>
+        <View style={styles.meta}>
+          <Text style={styles.metaText} numberOfLines={1}>{item.date} · {item.city}</Text>
+        </View>
+        <View style={styles.footer}>
+          <View style={styles.pricePill}>
+            <Text style={styles.price}>{item.price === 0 ? 'Free' : `₹${item.price.toLocaleString('en-IN')}`}</Text>
           </View>
-          <View style={styles.footer}>
-            <Text style={styles.price}>{item.price === 0 ? 'Free' : `₹${item.price}`}</Text>
-            <Text style={styles.going}>{item.going} going</Text>
-          </View>
+          <Text style={styles.going}>{item.going} going</Text>
         </View>
       </View>
     </TouchableOpacity>
@@ -46,26 +45,32 @@ export const EventCard = React.memo(function EventCard({ item, onPress, horizont
 
 const styles = StyleSheet.create({
   card: {
+    backgroundColor: Colors.bgCard,
     borderRadius: Radius.lg,
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: Colors.border,
     marginRight: Spacing.sm,
   },
-  imageWrap: { width: '100%', height: 200, position: 'relative' },
+  imageWrap: { width: '100%', height: 156, position: 'relative', backgroundColor: Colors.bgElevated },
   image: { width: '100%', height: '100%' },
-  gradient: { position: 'absolute', bottom: 0, left: 0, right: 0, height: '75%' },
   badge: {
     position: 'absolute', top: Spacing.sm, left: Spacing.sm,
-    backgroundColor: Colors.goldDim, borderWidth: 1, borderColor: Colors.gold,
-    paddingHorizontal: Spacing.sm, paddingVertical: 2, borderRadius: Radius.sm,
+    backgroundColor: 'rgba(255,255,255,0.94)',
+    paddingHorizontal: 10, paddingVertical: 4, borderRadius: Radius.full,
   },
-  badgeText: { ...Typography.label, fontSize: 9, color: Colors.gold },
-  overlay: { position: 'absolute', bottom: 0, left: 0, right: 0, padding: Spacing.md },
-  title: { ...Typography.heading, fontSize: 16, lineHeight: 20, marginBottom: Spacing.xs },
-  meta: { flexDirection: 'row', gap: Spacing.md, marginBottom: Spacing.xs },
-  metaText: { ...Typography.caption, fontSize: 11 },
+  badgeText: { ...Typography.bodySemibold, fontSize: 10, color: Colors.cream },
+  info: { padding: 12 },
+  title: { ...Typography.bodyBold, fontSize: 15, lineHeight: 20, color: Colors.cream, marginBottom: 4 },
+  meta: { flexDirection: 'row', marginBottom: 8 },
+  metaText: { ...Typography.caption, fontSize: 12, color: Colors.creamDim },
   footer: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  price: { ...Typography.bodyBold, color: Colors.gold, fontSize: 15 },
-  going: { ...Typography.caption, fontSize: 11 },
+  pricePill: {
+    backgroundColor: Colors.goldDim,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: Radius.full,
+  },
+  price: { ...Typography.bodyBold, color: Colors.primary, fontSize: 12 },
+  going: { ...Typography.caption, fontSize: 11, color: Colors.creamDim },
 });

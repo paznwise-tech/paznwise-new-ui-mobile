@@ -9,7 +9,7 @@ export const ALL_CATEGORY: Category = {
   id: 'all',
   label: 'All',
   slug: '',
-  color: '#C9A84C',
+  color: '#7C3AED',
 };
 
 /** Product categories, with the "All" chip prepended. */

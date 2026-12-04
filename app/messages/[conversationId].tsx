@@ -460,7 +460,7 @@ const styles = StyleSheet.create({
   msgTextMine: { color: Colors.bg },
   deletedText: { ...Typography.body, fontSize: 14, fontStyle: 'italic', color: Colors.creamDim },
   msgTime: { ...Typography.caption, fontSize: 10, color: Colors.creamFaint, alignSelf: 'flex-end', marginTop: 2 },
-  msgTimeMine: { color: 'rgba(13,27,42,0.6)' },
+  msgTimeMine: { color: 'rgba(255,255,255,0.75)' },
   inputBarWrap: { backgroundColor: Colors.bg, borderTopWidth: 1, borderTopColor: Colors.border },
   inputBar: { flexDirection: 'row', alignItems: 'flex-end', gap: Spacing.sm, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm },
   attachBtn: { height: 40, justifyContent: 'center' },

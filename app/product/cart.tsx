@@ -172,7 +172,7 @@ export default function Cart() {
 
             {/* Order summary */}
             <View style={styles.summaryWrap}>
-              <LinearGradient colors={['#1C2F45', '#152236']} style={styles.summaryCard}>
+              <LinearGradient colors={[Colors.creamSurface, Colors.bgElevated]} style={styles.summaryCard}>
                 <View style={styles.summaryGoldLine} />
                 <Text style={styles.summaryTitle}>Order Summary</Text>
                 {[
@@ -294,11 +294,11 @@ const styles = StyleSheet.create({
   // COD card
   codCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: Colors.bgCard, borderRadius: Radius.lg, borderWidth: 1.5, borderColor: Colors.gold, padding: Spacing.md, marginBottom: Spacing.sm },
   codBadge: { width: 48, height: 48, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
-  codBadgeText: { ...Typography.bodyBold, fontSize: 13, color: '#0D1B2A' },
+  codBadgeText: { ...Typography.bodyBold, fontSize: 13, color: '#FFFFFF' },
   codTitle: { ...Typography.bodySemibold, fontSize: 15, color: Colors.cream },
   codSubtitle: { ...Typography.caption, fontSize: 12, color: Colors.creamDim, marginTop: 2 },
   codCheck: { width: 28, height: 28, borderRadius: 14, backgroundColor: Colors.gold, alignItems: 'center', justifyContent: 'center' },
-  codCheckText: { color: '#0D1B2A', fontWeight: '700', fontSize: 14 },
+  codCheckText: { color: '#FFFFFF', fontWeight: '700', fontSize: 14 },
   codNote: { backgroundColor: Colors.bgInput, borderRadius: Radius.md, padding: Spacing.md, borderWidth: 1, borderColor: Colors.border },
   codNoteText: { ...Typography.caption, fontSize: 13, lineHeight: 19, color: Colors.creamDim },
 

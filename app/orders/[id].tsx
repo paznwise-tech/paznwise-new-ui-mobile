@@ -392,7 +392,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.gold,
   },
   timelineCheck: {
-    color: '#0D1B2A',
+    color: '#FFFFFF',
     fontWeight: 'bold',
     fontSize: 10,
   },
