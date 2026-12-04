@@ -49,7 +49,7 @@ export default function SellPending() {
         </View>
 
         {/* Submission details */}
-        <LinearGradient colors={['#1C3A58', '#0D1B2A']} style={styles.detailCard}>
+        <LinearGradient colors={[Colors.creamSurface, Colors.bgElevated]} style={styles.detailCard}>
           <View style={styles.detailGoldLine} />
           {detailRows.map(([k, v, orange]) => (
             <View key={k} style={styles.detailRow}>

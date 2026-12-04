@@ -254,11 +254,11 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.gold,
     paddingHorizontal: Spacing.lg,
     paddingVertical: Spacing.sm,
-    borderRadius: Radius.md,
+    borderRadius: Radius.full,
   },
   browseBtnText: {
     ...Typography.bodyBold,
     fontSize: 14,
-    color: '#0D1B2A',
+    color: '#FFFFFF',
   },
 });

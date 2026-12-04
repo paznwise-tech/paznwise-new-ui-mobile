@@ -468,7 +468,7 @@ export default function CreateProduct() {
               <TextInput value={warranty} onChangeText={setWarranty} placeholder="e.g. 1-year quality guarantee" placeholderTextColor={Colors.creamFaint} style={styles.input} />
             </View>
 
-            <LinearGradient colors={['#1C2F45', '#152236']} style={styles.summaryCard}>
+            <LinearGradient colors={[Colors.creamSurface, Colors.bgElevated]} style={styles.summaryCard}>
               <View style={styles.summaryGoldLine} />
               <Text style={styles.summaryTitle}>Listing Summary</Text>
               {[

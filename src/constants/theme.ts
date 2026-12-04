@@ -1,56 +1,65 @@
 // ─────────────────────────────────────────────────────────
-// Paznwise Mobile — Dark Gallery Luxury Theme
-// Inspired by Sotheby's × Indian Heritage craft markets
+// Paznwise Mobile — Modern Editorial Gallery Theme
+// Aligned with Paznwiseweb_V5 & Figma Final Design
 // ─────────────────────────────────────────────────────────
 
 export const Colors = {
   // ── Backgrounds ──────────────────────────────────────────
-  bg:          '#0D1B2A',   // deep gallery navy — primary bg
-  bgCard:      '#152236',   // card surfaces
-  bgElevated:  '#1C2F45',   // modals, sheets, elevated panels
-  bgInput:     '#1A2D40',   // form inputs
+  bg:           '#FFFFFF',  // pure white page background
+  bgCard:       '#FFFFFF',  // crisp card surface
+  bgElevated:   '#F8F9FA',  // soft gray tile / sheet surface
+  bgInput:      '#F8F9FA',  // soft input surface
+  surface:      '#F8F9FA',
+  white:        '#FFFFFF',
+  creamSurface: '#F5EFE6',  // warm cream trust section
+  mint:         '#CFEDE2',  // creator banner mint
+  navy:         '#103452',  // deep navy footer / secondary accent
+  darkPill:     '#18181B',  // dark pill CTA ("Shop Art", "View All")
 
-  // ── Gold accent ───────────────────────────────────────────
-  gold:        '#C9A84C',   // primary accent — heritage gold
-  goldLight:   '#E8C97A',   // lighter gold for highlights
-  goldDim:     '#C9A84C33', // gold at 20% — subtle borders
+  // ── Primary Accent (also aliased as gold for existing screens) ──
+  primary:      '#7C3AED',
+  primaryHover: '#6D28D9',
+  primaryLight: '#F5F3FF',
+  gold:         '#7C3AED',  // vibrant purple primary CTA
+  goldLight:    '#8B5CF6',
+  goldDim:      '#F5F3FF',  // soft lavender tint
 
-  // ── Text ─────────────────────────────────────────────────
-  cream:       '#F5F0E8',   // primary text — warm cream
-  creamDim:    '#B8AD9E',   // secondary text — muted cream
-  creamFaint:  '#6B6259',   // placeholder / disabled
+  // ── Text (aliased as cream* for existing screen compat) ─
+  cream:        '#111827',  // primary dark ink
+  creamDim:     '#6B7280',  // secondary muted ink
+  creamFaint:   '#9CA3AF',  // placeholder / strikethrough compare price
 
   // ── Semantic ─────────────────────────────────────────────
-  success:     '#4CAF7D',
-  error:       '#E05252',
-  warning:     '#F6A723',
+  success:      '#16A34A',
+  error:        '#DC2626',
+  warning:      '#D97706',
 
   // ── Borders ───────────────────────────────────────────────
-  border:      '#1F3548',   // subtle card border
-  borderGold:  '#C9A84C40', // gold border at 25%
+  border:       '#E5E7EB',  // subtle card border
+  borderGold:   '#DDD6FE',  // soft purple border
 
   // ── Tabs ─────────────────────────────────────────────────
-  tabActive:   '#C9A84C',
-  tabInactive: '#4A6278',
+  tabActive:    '#7C3AED',
+  tabInactive:  '#6B7280',
 
   // ── Overlay ───────────────────────────────────────────────
-  overlay:     'rgba(13,27,42,0.85)',
-  overlayLight:'rgba(13,27,42,0.5)',
+  overlay:      'rgba(17,24,39,0.55)',
+  overlayLight: 'rgba(17,24,39,0.22)',
 } as const;
 
 export const Typography = {
-  // Cormorant Garamond — serif, heritage, editorial
+  // Clean geometric sans headings (matching Plus Jakarta Sans / Inter on web)
   heading: {
-    fontFamily: 'CormorantGaramond_600SemiBold',
+    fontFamily: 'Inter_700Bold',
     color: Colors.cream,
-    letterSpacing: 0.5,
+    letterSpacing: -0.3,
   },
   headingItalic: {
-    fontFamily: 'CormorantGaramond_500Medium_Italic',
+    fontFamily: 'Inter_600SemiBold',
     color: Colors.cream,
   },
   display: {
-    fontFamily: 'CormorantGaramond_700Bold',
+    fontFamily: 'Inter_700Bold',
     color: Colors.cream,
     letterSpacing: -0.5,
   },
@@ -76,7 +85,7 @@ export const Typography = {
   label: {
     fontFamily: 'Inter_600SemiBold',
     fontSize: 10,
-    letterSpacing: 1.5,
+    letterSpacing: 0.8,
     textTransform: 'uppercase' as const,
     color: Colors.gold,
   },
@@ -101,17 +110,17 @@ export const Radius = {
 
 export const Shadow = {
   gold: {
-    shadowColor: Colors.gold,
+    shadowColor: '#7C3AED',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
+    shadowOpacity: 0.16,
     shadowRadius: 12,
-    elevation: 8,
+    elevation: 4,
   },
   card: {
-    shadowColor: '#000',
+    shadowColor: '#111827',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.4,
+    shadowOpacity: 0.06,
     shadowRadius: 8,
-    elevation: 5,
+    elevation: 2,
   },
 } as const;

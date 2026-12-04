@@ -472,7 +472,7 @@ export default function CreateEvent() {
             </Text>
           </View>
 
-          <LinearGradient colors={['#1C2F45', '#152236']} style={styles.submissionCard}>
+          <LinearGradient colors={[Colors.creamSurface, Colors.bgElevated]} style={styles.submissionCard}>
             <View style={styles.goldLine} />
             {[
               ['Submission ID', `#${submissionId}`],

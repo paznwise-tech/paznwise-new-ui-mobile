@@ -67,7 +67,7 @@ export default function Hire() {
       onPress={() => setActive(item.id)}
     >
       <Text style={styles.typeEmoji}>{item.emoji}</Text>
-      <Text style={[styles.typeLabel, active === item.id && { color: Colors.gold }]}>{item.label}</Text>
+      <Text style={[styles.typeLabel, active === item.id && { color: '#FFFFFF' }]}>{item.label}</Text>
     </TouchableOpacity>
   ), [active]);
 
@@ -76,10 +76,9 @@ export default function Hire() {
       <SafeAreaView edges={['top']} style={{ backgroundColor: Colors.bg }}>
         <View style={styles.header}>
           <View style={styles.titleRow}>
-            <View style={styles.accent} />
-            <Text style={styles.title}>Hire a Performer</Text>
+            <Text style={styles.title}>Book Artists & Performers</Text>
           </View>
-          <Text style={styles.sub}>For weddings, events & celebrations</Text>
+          <Text style={styles.sub}>For weddings, events &amp; celebrations</Text>
         </View>
 
         <FlatList
@@ -125,14 +124,13 @@ export default function Hire() {
 const styles = StyleSheet.create({
   header: { paddingHorizontal: Spacing.md, paddingTop: Spacing.sm, paddingBottom: Spacing.sm },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, marginBottom: 4 },
-  accent: { width: 3, height: 28, backgroundColor: Colors.gold, borderRadius: 2 },
-  title: { ...Typography.display, fontSize: 24 },
+  title: { ...Typography.display, fontSize: 22, color: Colors.cream },
   sub: { ...Typography.caption, fontSize: 12 },
   typeList: { paddingHorizontal: Spacing.md, paddingBottom: Spacing.sm, gap: Spacing.sm },
-  typeChip: { alignItems: 'center', gap: 4, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, backgroundColor: Colors.bgCard, borderRadius: Radius.md, borderWidth: 1, borderColor: Colors.border, minWidth: 70 },
-  typeChipActive: { borderColor: Colors.gold, backgroundColor: Colors.gold + '15' },
+  typeChip: { alignItems: 'center', gap: 4, paddingHorizontal: 14, paddingVertical: 9, backgroundColor: Colors.bgElevated, borderRadius: Radius.lg, borderWidth: 1, borderColor: Colors.border, minWidth: 72 },
+  typeChipActive: { borderColor: Colors.darkPill, backgroundColor: Colors.darkPill },
   typeEmoji: { fontSize: 18 },
-  typeLabel: { ...Typography.caption, fontSize: 11, color: Colors.creamDim },
+  typeLabel: { ...Typography.bodySemibold, fontSize: 11, color: Colors.creamDim },
   grid: { paddingHorizontal: Spacing.md, paddingBottom: 100, gap: Spacing.sm },
   row: { gap: Spacing.sm, justifyContent: 'space-between' },
 });

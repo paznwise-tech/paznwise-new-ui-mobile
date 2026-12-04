@@ -103,7 +103,7 @@ export default function ArtistProfile() {
         {/* Cover banner */}
         <View style={styles.cover}>
           <Image source={{ uri: coverImg }} style={styles.coverImg} contentFit="cover" transition={300} />
-          <LinearGradient colors={['rgba(13,27,42,0.3)', 'rgba(13,27,42,0.9)']} style={StyleSheet.absoluteFill} />
+          <LinearGradient colors={['rgba(17,24,39,0.18)', 'rgba(17,24,39,0.55)']} style={StyleSheet.absoluteFill} />
           <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
             <Text style={styles.backIcon}>←</Text>
           </TouchableOpacity>
@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
   eventPrice: { ...Typography.bodySemibold, fontSize: 13, color: Colors.gold },
   cover: { width, height: 180, position: 'relative' },
   coverImg: { width: '100%', height: '100%' },
-  backBtn: { position: 'absolute', top: 48, left: Spacing.md, width: 38, height: 38, borderRadius: 19, backgroundColor: 'rgba(13,27,42,0.7)', alignItems: 'center', justifyContent: 'center' },
+  backBtn: { position: 'absolute', top: 48, left: Spacing.md, width: 38, height: 38, borderRadius: 19, backgroundColor: 'rgba(255,255,255,0.92)', alignItems: 'center', justifyContent: 'center' },
   backIcon: { color: Colors.cream, fontSize: 18 },
   profileSection: { padding: Spacing.md, paddingTop: 0, marginTop: -44 },
   avatar: { width: 88, height: 88, borderRadius: 44, borderWidth: 3, borderColor: Colors.gold, marginBottom: Spacing.md },
@@ -268,7 +268,7 @@ const styles = StyleSheet.create({
   name: { ...Typography.display, fontSize: 26 },
   verifiedBadge: { width: 20, height: 20, borderRadius: 10, backgroundColor: Colors.gold, alignItems: 'center', justifyContent: 'center' },
   verifiedText: { color: Colors.bg, fontSize: 10, fontFamily: 'Inter_700Bold' },
-  tagline: { ...Typography.body, fontSize: 14, color: Colors.creamDim, fontFamily: 'CormorantGaramond_500Medium_Italic' },
+  tagline: { ...Typography.body, fontSize: 14, color: Colors.creamDim, fontFamily: 'Inter_400Regular' },
   location: { ...Typography.caption, fontSize: 12 },
   followRow: { flexDirection: 'row', gap: Spacing.sm },
   followBtn: { flex: 1, paddingVertical: Spacing.sm, backgroundColor: Colors.gold, borderRadius: Radius.full, alignItems: 'center' },

@@ -43,7 +43,7 @@ export default function SellTerms() {
         contentContainerStyle={{ padding: Spacing.lg, paddingBottom: 140, gap: Spacing.lg }}
       >
         {/* Fee card */}
-        <LinearGradient colors={['#1C3A58', '#0D1B2A']} style={styles.feeCard}>
+        <LinearGradient colors={[Colors.creamSurface, Colors.bgElevated]} style={styles.feeCard}>
           <View style={styles.feeGoldLine} />
           <Text style={styles.feeAmount}>₹499</Text>
           <Text style={styles.feeNote}>One-time registration fee (non-refundable)</Text>

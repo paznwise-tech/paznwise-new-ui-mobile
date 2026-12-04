@@ -71,12 +71,12 @@ export default function ProductCard({ product, style, onPress }: ProductCardProp
       </View>
 
       <View style={styles.content}>
-        <Text style={styles.title} numberOfLines={2}>{product.title}</Text>
+        <Text style={styles.title} numberOfLines={1}>{product.title}</Text>
 
         {(product.medium || product.brand) ? (
           <Text style={styles.brand} numberOfLines={1}>{product.medium || product.brand}</Text>
         ) : (
-          <View style={{ height: Spacing.sm }} />
+          <View style={{ height: 14 }} />
         )}
 
         <View style={styles.priceRow}>
@@ -87,7 +87,7 @@ export default function ProductCard({ product, style, onPress }: ProductCardProp
         </View>
 
         {product.stock > 0 && product.stock <= 5 && (
-          <Text style={styles.lowStockText}>Only {product.stock} left!</Text>
+          <Text style={styles.lowStockText}>Only {product.stock} left</Text>
         )}
       </View>
     </TouchableOpacity>
@@ -97,7 +97,7 @@ export default function ProductCard({ product, style, onPress }: ProductCardProp
 const styles = StyleSheet.create({
   card: {
     backgroundColor: Colors.bgCard,
-    borderRadius: Radius.md,
+    borderRadius: Radius.lg,
     borderWidth: 1,
     borderColor: Colors.border,
     overflow: 'hidden',
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
   },
   imageContainer: {
     width: '100%',
-    aspectRatio: 1, // Square image
+    aspectRatio: 1,
     position: 'relative',
     backgroundColor: Colors.bgElevated,
   },
@@ -123,56 +123,64 @@ const styles = StyleSheet.create({
   badge: {
     paddingHorizontal: Spacing.sm,
     paddingVertical: 4,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.full,
     borderWidth: 1,
     borderColor: Colors.border,
   },
   badgeText: {
     ...Typography.label,
+    fontSize: 9,
   },
   discountBadge: {
     position: 'absolute',
     bottom: Spacing.sm,
     left: Spacing.sm,
-    backgroundColor: Colors.gold,
-    paddingHorizontal: Spacing.sm,
+    backgroundColor: Colors.darkPill,
+    paddingHorizontal: 10,
     paddingVertical: 4,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.full,
   },
   discountText: {
     ...Typography.label,
-    color: Colors.bg, // Dark text on gold
+    fontSize: 9,
+    color: '#FFFFFF',
   },
   content: {
-    padding: Spacing.md,
+    padding: 12,
   },
   title: {
     ...Typography.bodySemibold,
-    fontSize: 15,
-    marginBottom: Spacing.xs,
+    fontSize: 14,
+    color: Colors.cream,
+    marginBottom: 2,
   },
   brand: {
     ...Typography.caption,
-    marginBottom: Spacing.sm,
+    fontSize: 12,
+    color: Colors.creamDim,
+    marginBottom: 6,
   },
   priceRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.sm,
+    alignItems: 'baseline',
+    gap: 6,
   },
   price: {
     ...Typography.bodyBold,
-    fontSize: 16,
-    color: Colors.gold,
+    fontSize: 15,
+    color: Colors.cream,
   },
   comparePrice: {
     ...Typography.caption,
+    fontSize: 12,
+    color: Colors.creamFaint,
     textDecorationLine: 'line-through',
   },
   lowStockText: {
     ...Typography.caption,
     color: Colors.error,
-    marginTop: Spacing.xs,
+    marginTop: 4,
     fontSize: 11,
+    fontFamily: 'Inter_600SemiBold',
   },
 });

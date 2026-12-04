@@ -210,7 +210,7 @@ export default function Profile() {
           <Text style={styles.guestTitle}>Your Profile</Text>
           <Text style={styles.guestSub}>Sign in to access your collection,{"\n"}bookings and messages</Text>
           <TouchableOpacity style={styles.signInBtn} onPress={() => router.push('/(auth)/login')}>
-            <LinearGradient colors={['#E8C97A', '#C9A84C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.signInGradient}>
+            <LinearGradient colors={['#7C3AED', '#6D28D9']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.signInGradient}>
               <Text style={styles.signInText}>Sign In</Text>
             </LinearGradient>
           </TouchableOpacity>
@@ -245,7 +245,7 @@ export default function Profile() {
       </View>
       <ScrollView contentContainerStyle={{ paddingBottom: 100 }}>
         {/* Profile header */}
-        <LinearGradient colors={['#1C2F45', Colors.bg]} style={styles.profileHeader}>
+        <LinearGradient colors={[Colors.creamSurface, Colors.bg]} style={styles.profileHeader}>
           <View style={styles.avatarWrapper}>
             <TouchableOpacity activeOpacity={0.9} onLongPress={() => setPhotoVisible(true)} delayLongPress={300}>
               {user.avatar ? (
@@ -355,7 +355,7 @@ const styles = StyleSheet.create({
   guestSub: { ...Typography.caption, fontSize: 14, textAlign: 'center', lineHeight: 20, marginBottom: Spacing.xl },
   signInBtn: { borderRadius: Radius.full, overflow: 'hidden', marginBottom: Spacing.md, width: '100%' },
   signInGradient: { paddingVertical: 14, alignItems: 'center', borderRadius: Radius.full },
-  signInText: { ...Typography.bodyBold, fontSize: 16, color: Colors.bg },
+  signInText: { ...Typography.bodyBold, fontSize: 16, color: '#FFFFFF' },
   createText: { ...Typography.bodySemibold, fontSize: 14, color: Colors.gold, marginBottom: Spacing.xxl },
   guestMenu: { width: '100%', gap: Spacing.sm },
   guestMenuItem: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, backgroundColor: Colors.bgCard, borderRadius: Radius.lg, padding: Spacing.md, borderWidth: 1, borderColor: Colors.border },
@@ -373,7 +373,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.gold, justifyContent: 'center', alignItems: 'center',
     borderWidth: 2, borderColor: Colors.bg,
   },
-  editAvatarIcon: { fontSize: 13, color: Colors.bg },
+  editAvatarIcon: { fontSize: 13, color: '#FFFFFF' },
   name: { ...Typography.heading, fontSize: 22, marginBottom: 4 },
   email: { ...Typography.caption, fontSize: 13, marginBottom: Spacing.sm },
   location: { ...Typography.caption, fontSize: 13, color: Colors.creamDim, marginTop: 2 },

@@ -100,10 +100,10 @@ export default function Browse() {
             const active = activeCategory.id === item.id;
             return (
               <TouchableOpacity
-                style={[styles.catChip, active && { backgroundColor: item.color + '22', borderColor: item.color }]}
+                style={[styles.catChip, active && { backgroundColor: Colors.darkPill, borderColor: Colors.darkPill }]}
                 onPress={() => setCat(item)}
               >
-                <Text style={[styles.catText, active && { color: item.color }]}>{item.label}</Text>
+                <Text style={[styles.catText, active && { color: '#FFFFFF' }]}>{item.label}</Text>
               </TouchableOpacity>
             );
           }}
@@ -167,9 +167,9 @@ export default function Browse() {
 
 const styles = StyleSheet.create({
   header: { paddingHorizontal: Spacing.md, paddingTop: Spacing.sm, paddingBottom: Spacing.xs, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
-  title: { ...Typography.display, fontSize: 26 },
+  title: { ...Typography.display, fontSize: 22, color: Colors.cream },
   count: { ...Typography.caption, fontSize: 12 },
-  marketplaceLink: { ...Typography.caption, fontSize: 12, color: Colors.gold },
+  marketplaceLink: { ...Typography.bodySemibold, fontSize: 12, color: Colors.primary },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: Spacing.xl, minHeight: 200 },
   searchRow: { flexDirection: 'row', gap: Spacing.sm, paddingHorizontal: Spacing.md, marginBottom: Spacing.sm },
   searchBox: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, backgroundColor: Colors.bgInput, borderRadius: Radius.full, paddingHorizontal: Spacing.md, borderWidth: 1, borderColor: Colors.border, height: 44 },
@@ -177,14 +177,14 @@ const styles = StyleSheet.create({
   searchInput: { flex: 1, ...Typography.body, fontSize: 14, color: Colors.cream },
   clearIcon: { color: Colors.creamDim, fontSize: 14 },
   sortBtn: { width: 44, height: 44, backgroundColor: Colors.bgCard, borderRadius: Radius.full, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Colors.border },
-  sortIcon: { color: Colors.gold, fontSize: 18 },
-  sortDropdown: { marginHorizontal: Spacing.md, backgroundColor: Colors.bgElevated, borderRadius: Radius.md, borderWidth: 1, borderColor: Colors.border, marginBottom: Spacing.sm, overflow: 'hidden' },
+  sortIcon: { color: Colors.cream, fontSize: 18 },
+  sortDropdown: { marginHorizontal: Spacing.md, backgroundColor: Colors.bgCard, borderRadius: Radius.lg, borderWidth: 1, borderColor: Colors.border, marginBottom: Spacing.sm, overflow: 'hidden' },
   sortOption: { padding: Spacing.md, borderBottomWidth: 1, borderBottomColor: Colors.border },
-  sortOptionActive: { backgroundColor: Colors.bgCard },
+  sortOptionActive: { backgroundColor: Colors.primaryLight },
   sortOptionText: { ...Typography.body, fontSize: 14, color: Colors.creamDim },
   catList: { paddingHorizontal: Spacing.md, paddingBottom: Spacing.sm, gap: Spacing.sm },
-  catChip: { paddingHorizontal: Spacing.md, paddingVertical: 7, borderRadius: Radius.full, borderWidth: 1, borderColor: Colors.border, backgroundColor: Colors.bgCard },
-  catText: { ...Typography.caption, fontSize: 12, color: Colors.creamDim },
+  catChip: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: Radius.full, borderWidth: 1, borderColor: Colors.border, backgroundColor: Colors.bgCard },
+  catText: { ...Typography.bodySemibold, fontSize: 12, color: Colors.creamDim },
   grid: { paddingHorizontal: Spacing.md, paddingBottom: 100 },
   row: { gap: Spacing.sm, justifyContent: 'space-between' },
   cardWrapper: { flex: 1, maxWidth: '48.5%', marginBottom: Spacing.sm },

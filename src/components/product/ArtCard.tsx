@@ -1,7 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
 import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Typography, Radius, Spacing } from '@/constants/theme';
 import { Artwork } from '@/types';
 
@@ -30,10 +29,6 @@ export const ArtCard = React.memo(function ArtCard({ item, onPress, fullWidth }:
           contentFit="cover"
           transition={300}
         />
-        <LinearGradient
-          colors={['transparent', 'rgba(13,27,42,0.9)']}
-          style={styles.gradient}
-        />
         {item.tag && (
           <View style={styles.tag}>
             <Text style={styles.tagText}>{item.tag}</Text>
@@ -46,9 +41,6 @@ export const ArtCard = React.memo(function ArtCard({ item, onPress, fullWidth }:
         <Text style={styles.artist} numberOfLines={1}>{item.artist}</Text>
         <Text style={styles.price}>₹{item.price.toLocaleString('en-IN')}</Text>
       </View>
-
-      {/* Gold border accent */}
-      <View style={styles.borderAccent} />
     </TouchableOpacity>
   );
 });
@@ -66,58 +58,44 @@ const styles = StyleSheet.create({
     width: '100%',
     aspectRatio: 1,
     position: 'relative',
+    backgroundColor: Colors.bgElevated,
   },
   image: {
     width: '100%',
     height: '100%',
   },
-  gradient: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: '50%',
-  },
   tag: {
     position: 'absolute',
     top: Spacing.sm,
     left: Spacing.sm,
-    backgroundColor: Colors.gold,
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: 2,
-    borderRadius: Radius.sm,
+    backgroundColor: 'rgba(255,255,255,0.95)',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: Radius.full,
   },
   tagText: {
-    ...Typography.label,
-    color: Colors.bg,
-    fontSize: 8,
+    ...Typography.bodySemibold,
+    color: Colors.cream,
+    fontSize: 10,
   },
   info: {
-    padding: Spacing.sm,
-    paddingTop: 10,
-    paddingBottom: 10,
+    padding: 12,
   },
   title: {
     ...Typography.bodySemibold,
-    fontSize: 13,
+    fontSize: 14,
+    color: Colors.cream,
     marginBottom: 2,
   },
   artist: {
     ...Typography.caption,
-    fontSize: 11,
-    marginBottom: 4,
+    fontSize: 12,
+    color: Colors.creamDim,
+    marginBottom: 6,
   },
   price: {
     ...Typography.bodyBold,
-    fontSize: 14,
-    color: Colors.gold,
-  },
-  borderAccent: {
-    position: 'absolute',
-    bottom: 0,
-    left: Spacing.md,
-    right: Spacing.md,
-    height: 1,
-    backgroundColor: Colors.goldDim,
+    fontSize: 15,
+    color: Colors.cream,
   },
 });

@@ -47,8 +47,7 @@ export default function Events() {
       <SafeAreaView edges={['top']} style={{ backgroundColor: Colors.bg }}>
         <View style={styles.header}>
           <View style={styles.titleRow}>
-            <View style={styles.accent} />
-            <Text style={styles.title}>Events</Text>
+            <Text style={styles.title}>Upcoming Events</Text>
           </View>
           <View style={styles.headerRight}>
             <Text style={styles.sub}>
@@ -137,20 +136,19 @@ const styles = StyleSheet.create({
   header: { paddingHorizontal: Spacing.md, paddingTop: Spacing.sm, paddingBottom: Spacing.sm },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, marginBottom: 4 },
   headerRight: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  accent: { width: 3, height: 28, backgroundColor: Colors.gold, borderRadius: 2 },
-  title: { ...Typography.display, fontSize: 26 },
+  title: { ...Typography.display, fontSize: 22, color: Colors.cream },
   sub: { ...Typography.caption, fontSize: 12 },
-  createBtn: { backgroundColor: Colors.gold, borderRadius: Radius.full, paddingHorizontal: Spacing.md, paddingVertical: 6 },
-  createBtnText: { ...Typography.bodyBold, fontSize: 13, color: Colors.bg },
+  createBtn: { backgroundColor: Colors.primary, borderRadius: Radius.full, paddingHorizontal: 14, paddingVertical: 7 },
+  createBtnText: { ...Typography.bodyBold, fontSize: 13, color: '#FFFFFF' },
   filterList: { paddingHorizontal: Spacing.md, paddingBottom: Spacing.sm, gap: Spacing.sm },
-  chip: { paddingHorizontal: Spacing.md, paddingVertical: 7, borderRadius: Radius.full, borderWidth: 1, borderColor: Colors.border, backgroundColor: Colors.bgCard },
-  chipActive: { backgroundColor: Colors.gold + '22', borderColor: Colors.gold },
-  chipText: { ...Typography.caption, fontSize: 12, color: Colors.creamDim },
-  chipTextActive: { color: Colors.gold },
-  cityChip: { paddingHorizontal: Spacing.sm, paddingVertical: 5, borderRadius: Radius.md, backgroundColor: Colors.bgCard, borderWidth: 1, borderColor: Colors.border },
-  cityChipActive: { borderColor: Colors.gold },
+  chip: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: Radius.full, borderWidth: 1, borderColor: Colors.border, backgroundColor: Colors.bgCard },
+  chipActive: { backgroundColor: Colors.darkPill, borderColor: Colors.darkPill },
+  chipText: { ...Typography.bodySemibold, fontSize: 12, color: Colors.creamDim },
+  chipTextActive: { color: '#FFFFFF' },
+  cityChip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: Radius.full, backgroundColor: Colors.bgElevated, borderWidth: 1, borderColor: Colors.border },
+  cityChipActive: { backgroundColor: Colors.primaryLight, borderColor: Colors.primary },
   cityText: { ...Typography.caption, fontSize: 11, color: Colors.creamDim },
-  cityTextActive: { color: Colors.gold },
+  cityTextActive: { color: Colors.primary, fontFamily: 'Inter_600SemiBold' },
   list: { paddingHorizontal: Spacing.md, paddingBottom: 100, gap: Spacing.sm },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: Spacing.xl },
   errorText: { ...Typography.body, fontSize: 14, color: Colors.error, textAlign: 'center' },

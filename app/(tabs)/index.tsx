@@ -4,6 +4,7 @@ import { View, Text, StyleSheet, ScrollView, FlatList, Dimensions, TouchableOpac
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
+import Svg, { Path, Circle } from 'react-native-svg';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
 import ProductCard from '@/components/product/ProductCard';
@@ -62,18 +63,19 @@ function HeroSlider() {
   const { data: slides = [], isLoading } = useHeroSlides();
 
   const renderHeroItem = useCallback(({ item }: { item: HeroSlide }) => (
-    <View style={{ width }}>
+    <View style={{ width: width - Spacing.md * 2, marginHorizontal: Spacing.md, borderRadius: Radius.xl, overflow: 'hidden', backgroundColor: Colors.bgElevated }}>
       <Image source={{ uri: item.img }} style={styles.heroImg} contentFit="cover" transition={400} />
-      <LinearGradient colors={['rgba(13,27,42,0.1)', 'rgba(13,27,42,0.7)', Colors.bg]} locations={[0, 0.6, 1]} style={styles.heroOverlay} />
+      <LinearGradient colors={['rgba(17,24,39,0.08)', 'rgba(17,24,39,0.55)', 'rgba(17,24,39,0.82)']} locations={[0, 0.55, 1]} style={styles.heroOverlay} />
       <View style={styles.heroContent}>
         <Text style={styles.heroEyebrow}>{item.eyebrow ?? 'Featured Collection'}</Text>
         <Text style={styles.heroTitle}>{item.title}</Text>
-        <Text style={styles.heroCaption}>{item.caption}</Text>
+        <Text style={styles.heroCaption} numberOfLines={2}>{item.caption}</Text>
         <TouchableOpacity
           style={styles.heroBtn}
           onPress={() => router.push(heroTarget(item.ctaLink) as any)}
+          activeOpacity={0.85}
         >
-          <Text style={styles.heroBtnText}>{item.ctaLabel ?? 'Explore'} →</Text>
+          <Text style={styles.heroBtnText}>{item.ctaLabel ?? 'Shop Art'} →</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -83,12 +85,10 @@ function HeroSlider() {
     setActive(Math.round(e.nativeEvent.contentOffset.x / width));
   }, []);
 
-  // The carousel is promotional, so an empty or failed fetch collapses it
-  // rather than leaving a blank band at the top of the screen.
   if (isLoading) {
     return (
       <View style={[styles.hero, { justifyContent: 'center', alignItems: 'center' }]}>
-        <ActivityIndicator color={Colors.gold} />
+        <ActivityIndicator color={Colors.primary} />
       </View>
     );
   }
@@ -121,10 +121,6 @@ function HeroSlider() {
 function CategoryBar() {
   const { categories } = useCategories();
 
-  // These chips used to only restyle themselves. They now navigate, which is
-  // the only reason a category filter exists on a home screen.
-  // The chips carry the category artwork the admin panel already stores —
-  // a row of bare text pills read as unfinished next to the rest of the page.
   const renderCatItem = useCallback(({ item }: { item: Category }) => (
     <TouchableOpacity
       onPress={() =>
@@ -135,17 +131,14 @@ function CategoryBar() {
       style={styles.catTile}
       activeOpacity={0.85}
     >
-      {item.img ? (
-        <Image source={{ uri: item.img }} style={styles.catImg} contentFit="cover" transition={200} />
-      ) : (
-        <View style={[styles.catImg, { backgroundColor: item.color + '22' }]} />
-      )}
-      <LinearGradient
-        colors={['transparent', 'rgba(13,27,42,0.35)', 'rgba(13,27,42,0.92)']}
-        locations={[0, 0.45, 1]}
-        style={StyleSheet.absoluteFill}
-      />
-      <Text style={styles.catTileText} numberOfLines={2}>{item.label}</Text>
+      <View style={styles.catImageBox}>
+        {item.img ? (
+          <Image source={{ uri: item.img }} style={styles.catImg} contentFit="cover" transition={200} />
+        ) : (
+          <View style={[styles.catImg, { backgroundColor: Colors.primaryLight }]} />
+        )}
+      </View>
+      <Text style={styles.catTileText} numberOfLines={1}>{item.label}</Text>
     </TouchableOpacity>
   ), []);
 
@@ -328,10 +321,16 @@ export default function Home() {
           <View style={styles.headerRight}>
             <NotificationBell />
             <TouchableOpacity style={styles.searchBtn} onPress={() => router.push('/(tabs)/browse')}>
-              <Text style={styles.searchIcon}>🔍</Text>
+              <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
+                <Circle cx="11" cy="11" r="7" stroke={Colors.cream} strokeWidth={1.9} />
+                <Path d="M20 20l-3.5-3.5" stroke={Colors.cream} strokeWidth={1.9} strokeLinecap="round" />
+              </Svg>
             </TouchableOpacity>
             <TouchableOpacity style={styles.cartBtn} onPress={() => router.push('/product/cart' as any)}>
-              <Text style={styles.cartIcon}>🛒</Text>
+              <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
+                <Path d="M6 7h12l-1 13H7L6 7z" stroke={Colors.cream} strokeWidth={1.9} strokeLinejoin="round" />
+                <Path d="M9 7V6a3 3 0 0 1 6 0v1" stroke={Colors.cream} strokeWidth={1.9} strokeLinecap="round" />
+              </Svg>
               {cartCount > 0 && (
                 <View style={styles.cartBadge}>
                   <Text style={styles.cartBadgeText}>{cartCount > 99 ? '99+' : cartCount}</Text>
@@ -340,6 +339,18 @@ export default function Home() {
             </TouchableOpacity>
           </View>
         </View>
+        {/* Pill search bar matching Paznwiseweb_V5 */}
+        <TouchableOpacity
+          style={styles.pillSearchBar}
+          activeOpacity={0.85}
+          onPress={() => router.push('/(tabs)/browse')}
+        >
+          <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
+            <Circle cx="11" cy="11" r="7" stroke={Colors.creamDim} strokeWidth={1.9} />
+            <Path d="M20 20l-3.5-3.5" stroke={Colors.creamDim} strokeWidth={1.9} strokeLinecap="round" />
+          </Svg>
+          <Text style={styles.pillSearchText}>Search paintings, sculptures, artists, events…</Text>
+        </TouchableOpacity>
       </SafeAreaView>
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 100 }}>
@@ -367,7 +378,7 @@ export default function Home() {
         {/* Trending Now (Products) */}
         {freshProducts.length > 0 && (
           <>
-            <SectionHeader title="Trending Now" subtitle="What's popular on Paznwise" onSeeAll={() => router.push('/(tabs)/browse')} />
+            <SectionHeader title="Most-Loved Products" subtitle="Handpicked artworks from independent artists" onSeeAll={() => router.push('/(tabs)/browse')} />
             <FlatList
               data={freshProducts}
               horizontal
@@ -389,7 +400,7 @@ export default function Home() {
         {/* Buzz Posts */}
         {(trendingPosts.length > 0 || buzzCategory !== ALL) && (
           <>
-            <SectionHeader title="Buzz Posts" subtitle="What's happening in the community" onSeeAll={() => router.push('/feed')} />
+            <SectionHeader title="Community Buzz" subtitle="What&apos;s happening in the creative feed" onSeeAll={() => router.push('/feed')} />
 
             {/* `/feed/trend` accepts `?category=`; without these chips the
                 rail could only ever show everything. */}
@@ -448,7 +459,7 @@ export default function Home() {
         )}
 
         {/* Performers */}
-        <SectionHeader title="Live Performers" subtitle="For events & weddings" onSeeAll={() => router.push('/(tabs)/hire')} />
+        <SectionHeader title="Book Artists & Performers" subtitle="For weddings, private events & exhibitions" onSeeAll={() => router.push('/(tabs)/hire')} />
         {performersLoading ? (
           <ActivityIndicator color={Colors.gold} style={{ marginVertical: Spacing.lg }} />
         ) : (
@@ -471,21 +482,46 @@ export default function Home() {
           />
         )}
 
-        {/* Sell / Register CTA */}
+        {/* Why Buyers Love Paznwise (Warm Cream Trust Strip matching Paznwiseweb_V5) */}
+        <View style={styles.trustSection}>
+          <Text style={styles.trustTitle}>Why Buyers Love Paznwise</Text>
+          <Text style={styles.trustSub}>Built to connect art collectors directly with authentic Indian creators.</Text>
+          <View style={styles.trustGrid}>
+            {[
+              { title: '100% Authentic Art', desc: 'Verified independent artists & original works' },
+              { title: 'Buyer Protection', desc: 'Safe checkout, escrow payouts & easy returns' },
+              { title: 'Book Verified Talent', desc: 'Instant scheduling for live painters & musicians' },
+            ].map((item) => (
+              <View key={item.title} style={styles.trustRow}>
+                <View style={styles.trustDot}>
+                  <Svg width={14} height={14} viewBox="0 0 24 24" fill="none">
+                    <Path d="M20 6L9 17l-5-5" stroke="#103452" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+                  </Svg>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.trustRowTitle}>{item.title}</Text>
+                  <Text style={styles.trustRowDesc}>{item.desc}</Text>
+                </View>
+              </View>
+            ))}
+          </View>
+        </View>
+
+        {/* Mint Creator Banner ("Create. Showcase. Thrive." matching Paznwiseweb_V5) */}
         <View style={styles.ctaSection}>
-          <LinearGradient colors={['#1C2F45', '#0D1B2A']} style={styles.ctaCard}>
-            <View style={styles.ctaGoldLine} />
-            <Text style={styles.ctaEyebrow}>For Creators</Text>
-            <Text style={styles.ctaTitle}>Share Your Art{'\n'}With the World</Text>
+          <View style={styles.ctaCard}>
+            <Text style={styles.ctaEyebrow}>FOR ARTISTS, PERFORMERS & ORGANIZERS</Text>
+            <Text style={styles.ctaTitle}>Create. Showcase. Thrive.</Text>
+            <Text style={styles.ctaSub}>Sell original artworks, host events, or accept live performance bookings.</Text>
             <View style={styles.ctaBtns}>
-              <TouchableOpacity style={styles.ctaBtn} onPress={() => router.push('/product/create' as any)}>
-                <Text style={styles.ctaBtnText}>Sell Artwork</Text>
+              <TouchableOpacity style={styles.ctaBtn} onPress={() => router.push('/product/create' as any)} activeOpacity={0.85}>
+                <Text style={styles.ctaBtnText}>Start Selling Art</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={[styles.ctaBtn, styles.ctaBtnOutline]} onPress={() => router.push('/artist/register-artist')}>
-                <Text style={[styles.ctaBtnText, { color: Colors.gold }]}>Register as Performer</Text>
+              <TouchableOpacity style={[styles.ctaBtn, styles.ctaBtnOutline]} onPress={() => router.push('/artist/register-artist')} activeOpacity={0.85}>
+                <Text style={[styles.ctaBtnText, { color: Colors.navy }]}>Register as Performer</Text>
               </TouchableOpacity>
             </View>
-          </LinearGradient>
+          </View>
         </View>
       </ScrollView>
     </View>
@@ -493,94 +529,121 @@ export default function Home() {
 }
 
 const styles = StyleSheet.create({
-  safeTop: { backgroundColor: Colors.bg },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm },
-  headerEyebrow: { ...Typography.label, fontSize: 9, color: Colors.creamDim },
-  headerTitle: { ...Typography.display, fontSize: 24 },
+  safeTop: { backgroundColor: Colors.bg, borderBottomWidth: 1, borderBottomColor: Colors.border },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: Spacing.md, paddingTop: Spacing.xs, paddingBottom: Spacing.sm },
   headerRight: { flexDirection: 'row', gap: Spacing.sm, alignItems: 'center' },
-  searchBtn: { width: 38, height: 38, backgroundColor: Colors.bgCard, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Colors.border },
-  searchIcon: { fontSize: 16 },
-  cartBtn: { width: 38, height: 38, backgroundColor: Colors.bgCard, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Colors.border, position: 'relative' },
-  cartIcon: { fontSize: 16 },
-  cartBadge: { position: 'absolute', top: -4, right: -4, width: 16, height: 16, borderRadius: 8, backgroundColor: Colors.error, alignItems: 'center', justifyContent: 'center' },
+  searchBtn: { width: 38, height: 38, backgroundColor: Colors.bgElevated, borderRadius: Radius.full, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Colors.border },
+  cartBtn: { width: 38, height: 38, backgroundColor: Colors.bgElevated, borderRadius: Radius.full, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Colors.border, position: 'relative' },
+  cartBadge: { position: 'absolute', top: -4, right: -4, width: 17, height: 17, borderRadius: 9, backgroundColor: Colors.primary, alignItems: 'center', justifyContent: 'center' },
   cartBadgeText: { color: '#fff', fontSize: 9, fontFamily: 'Inter_700Bold' },
-  hero: { position: 'relative', height: 300 },
-  heroImg: { width, height: 300 },
+  pillSearchBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginHorizontal: Spacing.md,
+    marginBottom: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: Radius.full,
+    backgroundColor: Colors.bgElevated,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  pillSearchText: { ...Typography.body, fontSize: 13, color: Colors.creamDim },
+  hero: { position: 'relative', height: 220, marginTop: Spacing.md },
+  heroImg: { width: '100%', height: 220 },
   heroOverlay: { ...StyleSheet.absoluteFillObject },
-  heroContent: { position: 'absolute', bottom: Spacing.xl, left: Spacing.lg, right: Spacing.lg },
-  heroEyebrow: { ...Typography.label, marginBottom: Spacing.xs },
-  heroTitle: { ...Typography.display, fontSize: 28, lineHeight: 32, marginBottom: Spacing.sm },
-  heroCaption: { ...Typography.caption, fontSize: 13, marginBottom: Spacing.md, color: Colors.creamDim },
-  heroBtn: { alignSelf: 'flex-start', borderWidth: 1, borderColor: Colors.gold, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, borderRadius: Radius.full },
-  heroBtnText: { ...Typography.label, fontSize: 11, color: Colors.gold },
-  heroDots: { position: 'absolute', bottom: Spacing.sm, left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', gap: 6 },
-  dot: { width: 5, height: 5, borderRadius: 3, backgroundColor: Colors.creamFaint },
-  dotActive: { width: 18, backgroundColor: Colors.gold },
+  heroContent: { position: 'absolute', bottom: Spacing.lg, left: Spacing.lg, right: Spacing.lg },
+  heroEyebrow: { ...Typography.label, fontSize: 10, color: '#CFEDE2', marginBottom: 4 },
+  heroTitle: { ...Typography.display, fontSize: 22, lineHeight: 26, color: '#FFFFFF', marginBottom: 4 },
+  heroCaption: { ...Typography.caption, fontSize: 12, marginBottom: 12, color: 'rgba(255,255,255,0.88)' },
+  heroBtn: { alignSelf: 'flex-start', backgroundColor: Colors.primary, paddingHorizontal: 18, paddingVertical: 9, borderRadius: Radius.full },
+  heroBtnText: { ...Typography.bodyBold, fontSize: 12, color: '#FFFFFF' },
+  heroDots: { position: 'absolute', bottom: 10, right: Spacing.xl, flexDirection: 'row', justifyContent: 'center', gap: 5 },
+  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.45)' },
+  dotActive: { width: 18, backgroundColor: '#FFFFFF' },
   buzzChip: {
-    paddingHorizontal: Spacing.md, paddingVertical: 6, borderRadius: Radius.full,
+    paddingHorizontal: 14, paddingVertical: 7, borderRadius: Radius.full,
     borderWidth: 1, borderColor: Colors.border, backgroundColor: Colors.bgCard,
     marginRight: Spacing.sm,
   },
-  buzzChipActive: { borderColor: Colors.gold, backgroundColor: Colors.gold + '18' },
-  buzzChipText: { ...Typography.caption, fontSize: 12, color: Colors.creamDim },
-  buzzChipTextActive: { color: Colors.gold },
+  buzzChipActive: { borderColor: Colors.darkPill, backgroundColor: Colors.darkPill },
+  buzzChipText: { ...Typography.bodySemibold, fontSize: 12, color: Colors.creamDim },
+  buzzChipTextActive: { color: '#FFFFFF' },
   buzzEmpty: {
     ...Typography.caption, fontSize: 13, color: Colors.creamDim,
     paddingHorizontal: Spacing.md, paddingVertical: Spacing.lg,
   },
   catTile: {
-    width: 112, height: 76, borderRadius: Radius.md, overflow: 'hidden',
-    marginRight: Spacing.sm, justifyContent: 'flex-end',
-    borderWidth: 1, borderColor: Colors.border, backgroundColor: Colors.bgCard,
+    width: 82, alignItems: 'center', marginRight: Spacing.sm,
   },
-  catImg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
+  catImageBox: {
+    width: 74, height: 74, borderRadius: Radius.lg, overflow: 'hidden',
+    borderWidth: 1, borderColor: Colors.border, backgroundColor: Colors.bgElevated,
+    marginBottom: 6,
+  },
+  catImg: { width: '100%', height: '100%' },
   catTileText: {
-    ...Typography.bodySemibold, fontSize: 12, color: Colors.cream,
-    paddingHorizontal: Spacing.sm, paddingBottom: Spacing.sm,
+    ...Typography.bodySemibold, fontSize: 11, color: Colors.cream,
+    textAlign: 'center',
   },
-  catList: { paddingHorizontal: Spacing.md, paddingVertical: Spacing.md, gap: Spacing.sm },
-  catChip: { paddingHorizontal: Spacing.md, paddingVertical: 7, borderRadius: Radius.full, borderWidth: 1, borderColor: Colors.border, backgroundColor: Colors.bgCard },
-  catText: { ...Typography.caption, fontSize: 12, color: Colors.creamDim },
+  catList: { paddingHorizontal: Spacing.md, paddingVertical: Spacing.md, gap: Spacing.xs },
   hList: { paddingHorizontal: Spacing.md, paddingBottom: Spacing.sm, gap: Spacing.sm },
+  trustSection: {
+    marginHorizontal: Spacing.md,
+    marginTop: Spacing.lg,
+    padding: Spacing.lg,
+    borderRadius: Radius.xl,
+    backgroundColor: Colors.creamSurface,
+  },
+  trustTitle: { ...Typography.display, fontSize: 19, color: Colors.cream, marginBottom: 4 },
+  trustSub: { ...Typography.caption, fontSize: 12, color: Colors.creamDim, marginBottom: Spacing.md },
+  trustGrid: { gap: 12 },
+  trustRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  trustDot: {
+    width: 28, height: 28, borderRadius: 14, backgroundColor: Colors.mint,
+    alignItems: 'center', justifyContent: 'center',
+  },
+  trustRowTitle: { ...Typography.bodySemibold, fontSize: 13, color: Colors.cream },
+  trustRowDesc: { ...Typography.caption, fontSize: 11, color: Colors.creamDim },
   ctaSection: { padding: Spacing.md },
-  ctaCard: { borderRadius: Radius.xl, padding: Spacing.lg, borderWidth: 1, borderColor: Colors.borderGold },
-  ctaGoldLine: { width: 36, height: 2, backgroundColor: Colors.gold, marginBottom: Spacing.md },
-  ctaEyebrow: { ...Typography.label, marginBottom: Spacing.xs },
-  ctaTitle: { ...Typography.display, fontSize: 26, lineHeight: 30, marginBottom: Spacing.lg },
-  ctaBtns: { gap: Spacing.sm },
-  ctaBtn: { backgroundColor: Colors.gold, paddingVertical: Spacing.md, borderRadius: Radius.full, alignItems: 'center' },
-  ctaBtnOutline: { backgroundColor: 'transparent', borderWidth: 1.5, borderColor: Colors.gold },
-  ctaBtnText: { ...Typography.bodyBold, fontSize: 14, color: Colors.bg },
+  ctaCard: {
+    borderRadius: Radius.xl, padding: Spacing.lg,
+    backgroundColor: Colors.mint,
+  },
+  ctaEyebrow: { ...Typography.label, fontSize: 10, color: Colors.navy, marginBottom: 4 },
+  ctaTitle: { ...Typography.display, fontSize: 22, lineHeight: 26, color: Colors.navy, marginBottom: 6 },
+  ctaSub: { ...Typography.body, fontSize: 13, color: Colors.navy, opacity: 0.85, marginBottom: Spacing.md, lineHeight: 18 },
+  ctaBtns: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
+  ctaBtn: { backgroundColor: Colors.navy, paddingVertical: 11, paddingHorizontal: 18, borderRadius: Radius.full, alignItems: 'center' },
+  ctaBtnOutline: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: Colors.navy },
+  ctaBtnText: { ...Typography.bodyBold, fontSize: 13, color: '#FFFFFF' },
   // Feed styles
   loadingContainer: { padding: Spacing.xxl, alignItems: 'center', gap: Spacing.md },
   loadingText: { ...Typography.caption, fontSize: 13, color: Colors.creamDim },
-  errorContainer: { padding: Spacing.lg, margin: Spacing.md, backgroundColor: Colors.bgCard, borderRadius: Radius.md, borderWidth: 1, borderColor: Colors.border, alignItems: 'center', gap: Spacing.sm },
+  errorContainer: { padding: Spacing.lg, margin: Spacing.md, backgroundColor: Colors.bgCard, borderRadius: Radius.lg, borderWidth: 1, borderColor: Colors.border, alignItems: 'center', gap: Spacing.sm },
   errorText: { ...Typography.caption, fontSize: 13, color: Colors.creamDim },
-  retryBtn: { backgroundColor: Colors.gold, paddingHorizontal: Spacing.lg, paddingVertical: Spacing.sm, borderRadius: Radius.full },
-  retryBtnText: { ...Typography.bodyBold, fontSize: 13, color: Colors.bg },
+  retryBtn: { backgroundColor: Colors.primary, paddingHorizontal: Spacing.lg, paddingVertical: Spacing.sm, borderRadius: Radius.full },
+  retryBtnText: { ...Typography.bodyBold, fontSize: 13, color: '#FFFFFF' },
   feedCard: { width: 220, backgroundColor: Colors.bgCard, borderRadius: Radius.lg, borderWidth: 1, borderColor: Colors.border, overflow: 'hidden' },
   feedImageWrap: { position: 'relative' },
-  feedImage: { width: 220, height: 160 },
-  feedImagePlaceholder: { width: 220, height: 160, backgroundColor: Colors.bgElevated, alignItems: 'center', justifyContent: 'center' },
+  feedImage: { width: 220, height: 168 },
+  feedImagePlaceholder: { width: 220, height: 168, backgroundColor: Colors.bgElevated, alignItems: 'center', justifyContent: 'center' },
   feedImagePlaceholderIcon: { fontSize: 32 },
-  feedLikeBadge: { position: 'absolute', bottom: Spacing.xs, right: Spacing.xs, backgroundColor: 'rgba(13,27,42,0.75)', borderRadius: Radius.full, paddingHorizontal: Spacing.sm, paddingVertical: 3 },
-  feedLikeBadgeText: { ...Typography.caption, fontSize: 11, color: Colors.cream },
-  feedShareBadge: { position: 'absolute', bottom: Spacing.xs, left: Spacing.xs, backgroundColor: 'rgba(13,27,42,0.75)', borderRadius: Radius.full, paddingHorizontal: Spacing.sm, paddingVertical: 3 },
-  feedShareBadgeText: { ...Typography.caption, fontSize: 11, color: Colors.cream },
+  feedLikeBadge: { position: 'absolute', bottom: Spacing.xs, right: Spacing.xs, backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: Radius.full, paddingHorizontal: 10, paddingVertical: 4 },
+  feedLikeBadgeText: { ...Typography.bodySemibold, fontSize: 11, color: Colors.cream },
+  feedShareBadge: { position: 'absolute', bottom: Spacing.xs, left: Spacing.xs, backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: Radius.full, paddingHorizontal: 10, paddingVertical: 4 },
+  feedShareBadgeText: { ...Typography.bodySemibold, fontSize: 11, color: Colors.cream },
   feedContent: { padding: Spacing.sm, gap: Spacing.xs },
   feedUserRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
-  feedAvatar: { width: 28, height: 28, borderRadius: 14, borderWidth: 1, borderColor: Colors.borderGold },
-  feedAvatarPlaceholder: { width: 28, height: 28, borderRadius: 14, backgroundColor: Colors.bgElevated, borderWidth: 1, borderColor: Colors.borderGold, alignItems: 'center', justifyContent: 'center' },
-  feedAvatarInitial: { ...Typography.bodyBold, fontSize: 11, color: Colors.gold },
+  feedAvatar: { width: 28, height: 28, borderRadius: 14, borderWidth: 1, borderColor: Colors.border },
+  feedAvatarPlaceholder: { width: 28, height: 28, borderRadius: 14, backgroundColor: Colors.primaryLight, borderWidth: 1, borderColor: Colors.borderGold, alignItems: 'center', justifyContent: 'center' },
+  feedAvatarInitial: { ...Typography.bodyBold, fontSize: 11, color: Colors.primary },
   feedUsername: { ...Typography.bodySemibold, fontSize: 12, color: Colors.cream },
-  feedVerified: { ...Typography.caption, fontSize: 9, color: Colors.gold },
-  feedCommentCount: { ...Typography.caption, fontSize: 11, color: Colors.creamFaint },
+  feedVerified: { ...Typography.caption, fontSize: 9, color: Colors.primary },
+  feedCommentCount: { ...Typography.caption, fontSize: 11, color: Colors.creamDim },
   feedLabel: { ...Typography.caption, fontSize: 12, color: Colors.creamDim, lineHeight: 17 },
   feedTagRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 2 },
-  feedTag: { backgroundColor: Colors.gold + '18', borderRadius: Radius.full, paddingHorizontal: 7, paddingVertical: 2, borderWidth: 1, borderColor: Colors.borderGold },
-  feedTagText: { ...Typography.caption, fontSize: 10, color: Colors.gold },
-  feedText: { ...Typography.caption, fontSize: 12, color: Colors.creamDim, lineHeight: 18 },
-  feedMeta: { flexDirection: 'row', gap: Spacing.md, alignItems: 'center' },
-  feedLikeBtn: { flexDirection: 'row', alignItems: 'center' },
-  feedMetaText: { ...Typography.caption, fontSize: 11, color: Colors.creamFaint },
+  feedTag: { backgroundColor: Colors.primaryLight, borderRadius: Radius.full, paddingHorizontal: 8, paddingVertical: 2 },
+  feedTagText: { ...Typography.bodySemibold, fontSize: 10, color: Colors.primary },
 });

@@ -1,12 +1,55 @@
 import { Tabs } from 'expo-router';
 import { View, Text, StyleSheet } from 'react-native';
+import Svg, { Path, Rect, Circle } from 'react-native-svg';
 import { Colors, Typography } from '@/constants/theme';
-import { BlurView } from 'expo-blur';
 
-function TabIcon({ focused, emoji, label }: { focused: boolean; emoji: string; label: string }) {
+type TabKind = 'home' | 'art' | 'events' | 'hire' | 'profile';
+
+function TabGlyph({ kind, color }: { kind: TabKind; color: string }) {
+  switch (kind) {
+    case 'home':
+      return (
+        <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+          <Path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z" stroke={color} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" />
+        </Svg>
+      );
+    case 'art':
+      return (
+        <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+          <Rect x="3" y="3" width="18" height="18" rx="4" stroke={color} strokeWidth={1.9} />
+          <Path d="M7 16l4-4 3 3 3-4 2 2" stroke={color} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" />
+        </Svg>
+      );
+    case 'events':
+      return (
+        <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+          <Rect x="3" y="5" width="18" height="16" rx="3" stroke={color} strokeWidth={1.9} />
+          <Path d="M16 3v4M8 3v4M3 10h18" stroke={color} strokeWidth={1.9} strokeLinecap="round" />
+        </Svg>
+      );
+    case 'hire':
+      return (
+        <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+          <Circle cx="9" cy="18" r="3" stroke={color} strokeWidth={1.9} />
+          <Path d="M12 18V5l9-2v13" stroke={color} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" />
+          <Circle cx="18" cy="16" r="3" stroke={color} strokeWidth={1.9} />
+        </Svg>
+      );
+    case 'profile':
+      return (
+        <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+          <Circle cx="12" cy="8" r="4" stroke={color} strokeWidth={1.9} />
+          <Path d="M4 20c1.5-3.5 4.8-5 8-5s6.5 1.5 8 5" stroke={color} strokeWidth={1.9} strokeLinecap="round" />
+        </Svg>
+      );
+  }
+}
+
+function TabIcon({ focused, kind, label }: { focused: boolean; kind: TabKind; label: string }) {
+  const color = focused ? Colors.tabActive : Colors.tabInactive;
   return (
     <View style={styles.tabItem}>
-      <Text style={[styles.emoji, focused && styles.emojiActive]}>{emoji}</Text>
+      <TabGlyph kind={kind} color={color} />
       <Text style={[styles.tabLabel, focused && styles.tabLabelActive]}>{label}</Text>
       {focused && <View style={styles.activeDot} />}
     </View>
@@ -27,23 +70,23 @@ export default function TabLayout() {
     >
       <Tabs.Screen
         name="index"
-        options={{ tabBarIcon: ({ focused }) => <TabIcon focused={focused} emoji="✦" label="Home" /> }}
+        options={{ tabBarIcon: ({ focused }) => <TabIcon focused={focused} kind="home" label="Home" /> }}
       />
       <Tabs.Screen
         name="browse"
-        options={{ tabBarIcon: ({ focused }) => <TabIcon focused={focused} emoji="🖼" label="Art" /> }}
+        options={{ tabBarIcon: ({ focused }) => <TabIcon focused={focused} kind="art" label="Art" /> }}
       />
       <Tabs.Screen
         name="events"
-        options={{ tabBarIcon: ({ focused }) => <TabIcon focused={focused} emoji="🎭" label="Events" /> }}
+        options={{ tabBarIcon: ({ focused }) => <TabIcon focused={focused} kind="events" label="Events" /> }}
       />
       <Tabs.Screen
         name="hire"
-        options={{ tabBarIcon: ({ focused }) => <TabIcon focused={focused} emoji="🎵" label="Hire" /> }}
+        options={{ tabBarIcon: ({ focused }) => <TabIcon focused={focused} kind="hire" label="Hire" /> }}
       />
       <Tabs.Screen
         name="profile"
-        options={{ tabBarIcon: ({ focused }) => <TabIcon focused={focused} emoji="◉" label="Profile" /> }}
+        options={{ tabBarIcon: ({ focused }) => <TabIcon focused={focused} kind="profile" label="Profile" /> }}
       />
     </Tabs>
   );
@@ -53,24 +96,22 @@ const styles = StyleSheet.create({
   tabBar: {
     position: 'absolute',
     borderTopWidth: 1,
-    borderTopColor: Colors.borderGold,
-    backgroundColor: 'transparent',
-    elevation: 0,
-    height: 72,
+    borderTopColor: Colors.border,
+    backgroundColor: '#FFFFFF',
+    elevation: 8,
+    height: 70,
     paddingBottom: 8,
   },
   tabBarBg: {
-    backgroundColor: 'rgba(13,27,42,0.96)',
+    backgroundColor: '#FFFFFF',
   },
-  tabItem: { alignItems: 'center', gap: 2, paddingTop: 4 },
-  emoji: { fontSize: 20, opacity: 0.45 },
-  emojiActive: { opacity: 1 },
-  tabLabel: { ...Typography.caption, fontSize: 9, color: Colors.tabInactive, letterSpacing: 0.5 },
-  tabLabelActive: { color: Colors.gold },
+  tabItem: { alignItems: 'center', gap: 3, paddingTop: 6 },
+  tabLabel: { ...Typography.bodySemibold, fontSize: 10, color: Colors.tabInactive, letterSpacing: 0.2 },
+  tabLabelActive: { color: Colors.tabActive, fontFamily: 'Inter_700Bold' },
   activeDot: {
-    width: 4, height: 4,
+    width: 16, height: 2.5,
     borderRadius: 2,
-    backgroundColor: Colors.gold,
-    marginTop: 2,
+    backgroundColor: Colors.tabActive,
+    marginTop: 1,
   },
 });
