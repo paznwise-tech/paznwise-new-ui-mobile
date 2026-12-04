@@ -1,5 +1,6 @@
 import { fetchApi } from './api';
 import type { ApiResponse } from '@/types';
+import { formFile } from '@/utils/formFile';
 
 /**
  * Artwork rentals — src/rental/rental.routes.js.
@@ -56,7 +57,7 @@ export function rentalStatusLabel(s: string): string {
 function buildPhotoForm(photos: Array<{ uri: string; name: string }>): FormData {
   const form = new FormData();
   for (const p of photos.slice(0, 6)) {
-    form.append('photos', { uri: p.uri, name: p.name, type: 'image/jpeg' } as unknown as Blob);
+    form.append('photos', formFile(p.uri, p.name, 'image/jpeg'));
   }
   return form;
 }

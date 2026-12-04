@@ -3,6 +3,7 @@ import { ApiResponse } from '@/types';
 import { resolveImageUrl } from '@/utils/imageUrl';
 import { AuthStorage } from './authStorage';
 import { clearAuthUserIdCache } from './currentUser';
+import { formFile } from '@/utils/formFile';
 
 function resolveAvatarUrl(url: string | null | undefined): string | undefined {
   return resolveImageUrl(url) || undefined;
@@ -170,7 +171,7 @@ export const UserService = {
       const ext = mime.includes('png') ? 'png' : mime.includes('webp') ? 'webp' : 'jpg';
       const rawName = data.avatarUri.split('/').pop()?.split('?')[0] ?? `avatar.${ext}`;
       const filename = /\.(jpe?g|png|webp)$/i.test(rawName) ? rawName : `${rawName.replace(/\.[^.]+$/, '')}.${ext}`;
-      form.append('avatar', { uri: data.avatarUri, type: mime === 'image/jpg' ? 'image/jpeg' : mime, name: filename } as any);
+      form.append('avatar', formFile(data.avatarUri, filename, mime === 'image/jpg' ? 'image/jpeg' : mime));
     }
 
     const res = await fetchApi<ApiResponse<ProfileApiData> & { token?: string }>('/user/profile', {
