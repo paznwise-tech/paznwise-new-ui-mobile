@@ -1,4 +1,4 @@
-import RazorpayCheckout, { type RazorpayError } from 'react-native-razorpay';
+import type { RazorpayError } from 'react-native-razorpay';
 import { Colors } from '@/constants/theme';
 
 /**
@@ -41,6 +41,17 @@ function isCancellation(err: RazorpayError): boolean {
 
 export async function startRazorpayCheckout(init: RazorpayOrderInit): Promise<RazorpayResult> {
   try {
+    // Lazy-require so importing this module in Expo Go does not crash when native RNRazorpay is absent
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const mod = require('react-native-razorpay');
+    const RazorpayCheckout = mod?.default ?? mod;
+    if (!RazorpayCheckout?.open) {
+      return {
+        status: 'failed',
+        description: 'Native Razorpay checkout is unavailable in Expo Go; use an EAS APK build to test live payments.',
+      };
+    }
+
     const data = await RazorpayCheckout.open({
       key: init.keyId,
       amount: Math.round(init.amountPaise),

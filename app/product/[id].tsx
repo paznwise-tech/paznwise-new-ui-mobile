@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect, useRef, type ComponentRef } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
   Dimensions, Modal, ActivityIndicator, NativeSyntheticEvent, NativeScrollEvent, Alert,
@@ -31,7 +31,7 @@ export default function ProductDetail() {
 
   // Carousel state
   const [imgIdx, setImgIdx] = useState(0);
-  const carouselRef = useRef<ScrollView>(null);
+  const carouselRef = useRef<ComponentRef<typeof ScrollView>>(null);
 
   // Reviews state
   const [reviews, setReviews] = useState<Review[]>([]);

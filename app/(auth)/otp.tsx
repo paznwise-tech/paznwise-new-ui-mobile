@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect, type ComponentRef } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
@@ -37,7 +37,7 @@ export default function OTP() {
   // A cooldown stops repeat taps burning through the server's OTP rate
   // limit, which then rejects the legitimate retry too.
   const [cooldown, setCooldown] = useState(0);
-  const refs = useRef<(TextInput | null)[]>([]);
+  const refs = useRef<Array<ComponentRef<typeof TextInput> | null>>([]);
 
   useEffect(() => {
     if (cooldown <= 0) return;

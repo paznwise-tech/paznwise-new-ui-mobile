@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect, useRef, type ComponentRef } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
   FlatList, Dimensions, ActivityIndicator, TextInput,
@@ -249,7 +249,7 @@ export default function FeedPostDetail() {
   const [replyTo, setReplyTo] = useState<Comment | null>(null);
   const [userMap, setUserMap] = useState<Record<string, UserMini>>({});
 
-  const commentInputRef = useRef<TextInput>(null);
+  const commentInputRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   // Find post from cached lists
   useEffect(() => {

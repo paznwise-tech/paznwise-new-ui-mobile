@@ -210,7 +210,7 @@ export default function MyListings() {
                   <Text style={styles.emptyCtaText}>Create your first listing</Text>
                 </TouchableOpacity>
               </View>
-            ) : null
+            ) : undefined
           }
         />
       )}

@@ -127,7 +127,7 @@ export default function Coupons() {
               <Text style={styles.listNote}>
                 Tap to copy a code and apply it at checkout
               </Text>
-            ) : null
+            ) : undefined
           }
           ListEmptyComponent={
             <View style={{ padding: Spacing.xl, alignItems: 'center' }}>
