@@ -149,7 +149,12 @@ export default function PublicProfile() {
       <ScrollView contentContainerStyle={{ paddingBottom: 100 }} showsVerticalScrollIndicator={false}>
         {/* Profile header */}
         <LinearGradient colors={[Colors.creamSurface, Colors.bg]} style={styles.profileHeader}>
-          <TouchableOpacity activeOpacity={0.9} onLongPress={() => setPhotoVisible(true)} delayLongPress={300}>
+          <TouchableOpacity
+            activeOpacity={0.9}
+            onPress={() => profile.avatar && setPhotoVisible(true)}
+            onLongPress={() => profile.avatar && setPhotoVisible(true)}
+            delayLongPress={300}
+          >
             <RemoteImage
               uri={profile.avatar}
               kind="avatar"
