@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
   catList: { paddingHorizontal: Spacing.md, paddingBottom: Spacing.sm, gap: Spacing.sm },
   catChip: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: Radius.full, borderWidth: 1, borderColor: Colors.border, backgroundColor: Colors.bgCard },
   catText: { ...Typography.bodySemibold, fontSize: 12, color: Colors.creamDim },
-  grid: { paddingHorizontal: Spacing.md, paddingBottom: 100 },
+  grid: { paddingHorizontal: Spacing.md, paddingBottom: Spacing.lg },
   row: { gap: Spacing.sm, justifyContent: 'space-between' },
   cardWrapper: { flex: 1, maxWidth: '48.5%', marginBottom: Spacing.sm },
   empty: { padding: Spacing.xxl, alignItems: 'center' },

@@ -243,7 +243,7 @@ export default function Profile() {
       <View style={styles.topBar}>
         <NotificationBell />
       </View>
-      <ScrollView contentContainerStyle={{ paddingBottom: 100 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: Spacing.lg }}>
         {/* Profile header */}
         <LinearGradient colors={[Colors.creamSurface, Colors.bg]} style={styles.profileHeader}>
           <View style={styles.avatarWrapper}>

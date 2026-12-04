@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
 import { View, Text, StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path, Rect, Circle } from 'react-native-svg';
 import { Colors, Typography } from '@/constants/theme';
 
@@ -56,12 +57,23 @@ function TabIcon({ focused, kind, label }: { focused: boolean; kind: TabKind; la
   );
 }
 
+// Height of the tappable bar itself, excluding the system inset below it.
+const TAB_BAR_CONTENT_HEIGHT = 62;
+
 export default function TabLayout() {
+  // Android draws edge-to-edge (enforced since SDK 54), so the system
+  // navigation bar sits on top of the app. A fixed height hid the icons
+  // behind it; grow the bar by the real inset instead.
+  const insets = useSafeAreaInsets();
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarStyle: styles.tabBar,
+        tabBarStyle: [
+          styles.tabBar,
+          { height: TAB_BAR_CONTENT_HEIGHT + insets.bottom, paddingBottom: insets.bottom },
+        ],
         tabBarBackground: () => (
           <View style={[StyleSheet.absoluteFill, styles.tabBarBg]} />
         ),
@@ -93,14 +105,14 @@ export default function TabLayout() {
 }
 
 const styles = StyleSheet.create({
+  // Not position:absolute: the bar is opaque, so letting screens scroll
+  // under it only hid their last rows. In normal flow the navigator sizes
+  // each screen to end at the top of the bar.
   tabBar: {
-    position: 'absolute',
     borderTopWidth: 1,
     borderTopColor: Colors.border,
     backgroundColor: '#FFFFFF',
     elevation: 8,
-    height: 70,
-    paddingBottom: 8,
   },
   tabBarBg: {
     backgroundColor: '#FFFFFF',

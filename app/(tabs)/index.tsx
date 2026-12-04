@@ -386,7 +386,7 @@ export default function Home() {
         </TouchableOpacity>
       </SafeAreaView>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 100 }}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: Spacing.lg }}>
         <HeroSlider />
         <CategoryBar />
 
