@@ -283,7 +283,7 @@ export default function CheckoutScreen() {
   return (
     <KeyboardAvoidingView
       style={{ flex: 1, backgroundColor: Colors.bg }}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior="padding"
     >
       <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: Colors.bg }}>
         {/* Header */}
