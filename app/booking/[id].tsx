@@ -1,11 +1,11 @@
 import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, ActivityIndicator, Alert } from 'react-native';
-import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
 import { GoldButton } from '@/components/ui/GoldButton';
 import { StarRow } from '@/components/ui/StarRow';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { ArtistServiceApi, type ServiceListing } from '@/services/artistService';
 import {
   BookingService, type ServiceSlot, type ServiceBookingResult,
@@ -175,7 +175,7 @@ export default function BookDetail() {
 
         {/* Hero */}
         <View style={styles.heroWrap}>
-          <Image source={{ uri: performer.img }} style={styles.heroImg} contentFit="cover" />
+          <RemoteImage uri={performer.img} kind="performer" seed={performer.type || performer.name} style={styles.heroImg} contentFit="cover" />
           <LinearGradient colors={['rgba(17,24,39,0.22)', 'transparent', 'rgba(17,24,39,0.45)']} style={StyleSheet.absoluteFill} />
           <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
             <Text style={styles.backIcon}>←</Text>
@@ -188,7 +188,7 @@ export default function BookDetail() {
         <View style={styles.content}>
           {/* Performer info */}
           <View style={styles.performerStrip}>
-            <Image source={{ uri: performer.img }} style={styles.performerAvatar} contentFit="cover" />
+            <RemoteImage uri={performer.img} kind="performer" seed={performer.type || performer.name} style={styles.performerAvatar} contentFit="cover" />
             <View style={{ flex: 1 }}>
               <Text style={styles.performerName}>{performer.name}</Text>
               {!!performer.artistUsername && (
@@ -240,7 +240,7 @@ export default function BookDetail() {
               <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: Spacing.md }}>
                 <View style={{ flexDirection: 'row', gap: Spacing.sm }}>
                   {performer.sampleWorkUrls.slice(0, 8).map((u, i) => (
-                    <Image key={i} source={{ uri: u }} style={styles.sampleImg} contentFit="cover" />
+                    <RemoteImage key={i} uri={u} kind="performer" seed={`${performer.type || performer.name}-${i}`} style={styles.sampleImg} contentFit="cover" />
                   ))}
                 </View>
               </ScrollView>

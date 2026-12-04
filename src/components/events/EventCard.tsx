@@ -22,7 +22,7 @@ export const EventCard = React.memo(function EventCard({ item, onPress, horizont
       activeOpacity={0.85}
     >
       <View style={styles.imageWrap}>
-        <RemoteImage uri={item.img} style={styles.image} contentFit="cover" transition={300} />
+        <RemoteImage uri={item.img} kind="event" seed={item.id || item.title} style={styles.image} contentFit="cover" transition={300} />
         <View style={styles.badge}>
           <Text style={styles.badgeText}>{item.category}</Text>
         </View>

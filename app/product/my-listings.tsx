@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity, RefreshControl, Alert, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { Image } from 'expo-image';
 import { Colors, Typography, Spacing, Radius, Shadow } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { useMyProducts } from '@/hooks/useProducts';
 import { ProductService } from '@/services/productService';
 import { resolveImageOrDefault } from '@/utils/imageUrl';
@@ -103,8 +103,10 @@ export default function MyListings() {
           contentContainerStyle={styles.list}
           renderItem={({ item }) => (
             <View style={styles.card}>
-              <Image
-                source={{ uri: getImageUrl((item.productImages?.[0] ?? item.images?.[0])) }}
+              <RemoteImage
+                uri={getImageUrl((item.productImages?.[0] ?? item.images?.[0]))}
+                kind="artwork"
+                seed={String(item.id)}
                 style={styles.image}
                 contentFit="cover"
               />

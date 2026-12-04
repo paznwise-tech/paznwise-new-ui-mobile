@@ -1,7 +1,6 @@
 // Home — Discovery feed with hero slider, categories, artworks, performers, events
 import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
 import { View, Text, StyleSheet, ScrollView, FlatList, Dimensions, TouchableOpacity, ActivityIndicator, Share } from 'react-native';
-import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import Svg, { Path, Circle } from 'react-native-svg';
@@ -12,6 +11,8 @@ import { PerformerCard } from '@/components/artist/PerformerCard';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { NotificationBell } from '@/components/ui/NotificationBell';
+import { RemoteImage } from '@/components/ui/RemoteImage';
+import { CategoryIcon } from '@/components/ui/CategoryIcon';
 import { useCategories, useHeroSlides } from '@/hooks/useTaxonomy';
 import type { HeroSlide, Category } from '@/services/taxonomyService';
 import { useCart, useUser, useFeed } from '@/context/AppContext';
@@ -64,7 +65,14 @@ function HeroSlider() {
 
   const renderHeroItem = useCallback(({ item }: { item: HeroSlide }) => (
     <View style={{ width: width - Spacing.md * 2, marginHorizontal: Spacing.md, borderRadius: Radius.xl, overflow: 'hidden', backgroundColor: Colors.bgElevated }}>
-      <Image source={{ uri: item.img }} style={styles.heroImg} contentFit="cover" transition={400} />
+      <RemoteImage
+        uri={item.img}
+        kind="hero"
+        seed={item.id || item.title}
+        style={styles.heroImg}
+        contentFit="cover"
+        transition={400}
+      />
       <LinearGradient colors={['rgba(17,24,39,0.08)', 'rgba(17,24,39,0.55)', 'rgba(17,24,39,0.82)']} locations={[0, 0.55, 1]} style={styles.heroOverlay} />
       <View style={styles.heroContent}>
         <Text style={styles.heroEyebrow}>{item.eyebrow ?? 'Featured Collection'}</Text>
@@ -118,35 +126,61 @@ function HeroSlider() {
   );
 }
 
+type QuickCategory = {
+  id: string;
+  label: string;
+  slug?: string;
+  iconKey: string;
+  route?: string;
+};
+
 function CategoryBar() {
   const { categories } = useCategories();
 
-  const renderCatItem = useCallback(({ item }: { item: Category }) => (
+  const items: QuickCategory[] = useMemo(() => {
+    const base: QuickCategory[] = categories
+      .filter((c) => c.label.toLowerCase() !== 'all')
+      .map((c) => ({
+        id: c.id,
+        label: c.label,
+        slug: c.slug,
+        iconKey: c.slug || c.label,
+      }));
+    if (!base.some((c) => c.label.toLowerCase().includes('service'))) {
+      base.push({ id: 'quick-services', label: 'Services', iconKey: 'Services', route: '/(tabs)/hire' });
+    }
+    if (!base.some((c) => c.label.toLowerCase().includes('event'))) {
+      base.push({ id: 'quick-events', label: 'Events', iconKey: 'PhotographyAlt', route: '/(tabs)/events' });
+    }
+    return base;
+  }, [categories]);
+
+  const renderCatItem = useCallback(({ item }: { item: QuickCategory }) => (
     <TouchableOpacity
-      onPress={() =>
-        item.slug
-          ? router.push(`/product/category/${item.slug}` as any)
-          : router.push('/(tabs)/browse')
-      }
+      onPress={() => {
+        if (item.route) {
+          router.push(item.route as any);
+        } else if (item.slug) {
+          router.push(`/product/category/${item.slug}` as any);
+        } else {
+          router.push('/(tabs)/browse');
+        }
+      }}
       style={styles.catTile}
       activeOpacity={0.85}
     >
       <View style={styles.catImageBox}>
-        {item.img ? (
-          <Image source={{ uri: item.img }} style={styles.catImg} contentFit="cover" transition={200} />
-        ) : (
-          <View style={[styles.catImg, { backgroundColor: Colors.primaryLight }]} />
-        )}
+        <CategoryIcon name={item.iconKey} size={44} />
       </View>
       <Text style={styles.catTileText} numberOfLines={1}>{item.label}</Text>
     </TouchableOpacity>
   ), []);
 
-  if (categories.length <= 1) return null;
+  if (items.length === 0) return null;
 
   return (
     <FlatList
-      data={categories}
+      data={items}
       horizontal
       showsHorizontalScrollIndicator={false}
       contentContainerStyle={styles.catList}
@@ -238,8 +272,6 @@ export default function Home() {
       item.artist?.username ??
       item.profileName ??
       null;
-    const initial = displayName ? displayName.charAt(0).toUpperCase() : '?';
-    const hasImage = !!imageUri;
     const label = item.title || item.description || item.style || item.category || '';
 
     return (
@@ -247,13 +279,14 @@ export default function Home() {
         {/* Image — double-tap to like, single-tap to navigate */}
         <TouchableOpacity activeOpacity={0.9} onPress={() => handleImagePress(item.id)}>
           <View style={styles.feedImageWrap}>
-            {hasImage ? (
-              <Image source={{ uri: imageUri }} style={styles.feedImage} contentFit="cover" transition={300} />
-            ) : (
-              <View style={styles.feedImagePlaceholder}>
-                <Text style={styles.feedImagePlaceholderIcon}>🖼</Text>
-              </View>
-            )}
+            <RemoteImage
+              uri={imageUri}
+              kind="post"
+              seed={String(item.id)}
+              style={styles.feedImage}
+              contentFit="cover"
+              transition={300}
+            />
             {/* Like badge — always toggles */}
             <View style={styles.feedLikeBadge}>
               <TouchableOpacity onPress={() => togglePostLike(item.id)}>
@@ -276,13 +309,13 @@ export default function Home() {
           <View style={styles.feedContent}>
             {(avatarUri || displayName) && (
               <View style={styles.feedUserRow}>
-                {avatarUri ? (
-                  <Image source={{ uri: avatarUri }} style={styles.feedAvatar} contentFit="cover" />
-                ) : (
-                  <View style={styles.feedAvatarPlaceholder}>
-                    <Text style={styles.feedAvatarInitial}>{initial}</Text>
-                  </View>
-                )}
+                <RemoteImage
+                  uri={avatarUri}
+                  kind="avatar"
+                  seed={displayName || 'Artist'}
+                  style={styles.feedAvatar}
+                  contentFit="cover"
+                />
                 <View style={{ flex: 1 }}>
                   {displayName ? (
                     <Text style={styles.feedUsername} numberOfLines={1}>{displayName}</Text>
@@ -578,11 +611,11 @@ const styles = StyleSheet.create({
     width: 82, alignItems: 'center', marginRight: Spacing.sm,
   },
   catImageBox: {
-    width: 74, height: 74, borderRadius: Radius.lg, overflow: 'hidden',
-    borderWidth: 1, borderColor: Colors.border, backgroundColor: Colors.bgElevated,
+    width: 72, height: 72, borderRadius: Radius.lg, overflow: 'hidden',
+    borderWidth: 1, borderColor: Colors.border, backgroundColor: '#F8F9FA',
+    alignItems: 'center', justifyContent: 'center',
     marginBottom: 6,
   },
-  catImg: { width: '100%', height: '100%' },
   catTileText: {
     ...Typography.bodySemibold, fontSize: 11, color: Colors.cream,
     textAlign: 'center',

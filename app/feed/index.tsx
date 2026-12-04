@@ -5,8 +5,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { Image } from 'expo-image';
 import { Colors, Typography, Spacing, Radius, Shadow } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { useFeed, useUser } from '@/context/AppContext';
 import { FeedPost } from '@/services/feedService';
 
@@ -62,13 +62,7 @@ export default function FeedIndex() {
             style={styles.authorRow}
             onPress={() => item.artistId && router.push({ pathname: '/profile/[id]', params: { id: item.artistId, name: displayName, avatar: avatarUri ?? '' } } as any)}
           >
-            {avatarUri ? (
-              <Image source={{ uri: avatarUri }} style={styles.avatar} contentFit="cover" />
-            ) : (
-              <View style={[styles.avatar, styles.avatarFallback]}>
-                <Text style={styles.avatarInitial}>{initial}</Text>
-              </View>
-            )}
+            <RemoteImage uri={avatarUri} kind="avatar" seed={displayName} style={styles.avatar} contentFit="cover" />
             <View>
               <Text style={styles.authorName}>{displayName}</Text>
               {item.artist?.isVerified && <Text style={styles.verifiedText}>Verified Creator</Text>}
@@ -78,13 +72,7 @@ export default function FeedIndex() {
 
         {/* Post Image */}
         <TouchableOpacity activeOpacity={0.9} onPress={() => router.push(`/feed/${item.id}` as any)}>
-          {imageUri ? (
-            <Image source={{ uri: imageUri }} style={styles.image} contentFit="cover" transition={200} />
-          ) : (
-            <View style={styles.imagePlaceholder}>
-              <Text style={styles.placeholderIcon}>🖼</Text>
-            </View>
-          )}
+          <RemoteImage uri={imageUri} kind="post" seed={String(item.id)} style={styles.image} contentFit="cover" transition={200} />
         </TouchableOpacity>
 
         {/* Content details */}

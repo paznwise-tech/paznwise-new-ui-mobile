@@ -1,9 +1,9 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator, RefreshControl, Alert } from 'react-native';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import {
   BookingService, CANCELLABLE_BOOKING_STATUSES,
   type ServiceBooking, type ServiceBookingStatus,
@@ -96,16 +96,14 @@ export default function MyBookings() {
       activeOpacity={0.85}
       onPress={() => router.push(`/booking/detail/${item.id}` as any)}
     >
-      {item.artist?.avatar || item.service?.bannerImage ? (
-        <Image
-          source={{ uri: (item.artist?.avatar ?? item.service?.bannerImage)! }}
-          style={styles.cardImg}
-          contentFit="cover"
-          transition={300}
-        />
-      ) : (
-        <View style={[styles.cardImg, { backgroundColor: Colors.bgCard }]} />
-      )}
+      <RemoteImage
+        uri={item.artist?.avatar ?? item.service?.bannerImage}
+        kind="performer"
+        seed={item.artist?.name ?? item.service?.title ?? item.id}
+        style={styles.cardImg}
+        contentFit="cover"
+        transition={300}
+      />
       <View style={styles.cardBody}>
         <View style={styles.cardHeader}>
           <Text style={styles.cardTitle}>{item.artist?.name ?? item.service?.title ?? 'Artist'}</Text>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
-import { Image } from 'expo-image';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { Colors, Typography, Radius, Spacing } from '@/constants/theme';
 import { Artwork } from '@/types';
 
@@ -23,8 +23,10 @@ export const ArtCard = React.memo(function ArtCard({ item, onPress, fullWidth }:
       activeOpacity={0.85}
     >
       <View style={styles.imageContainer}>
-        <Image
-          source={{ uri: item.img }}
+        <RemoteImage
+          uri={item.img}
+          kind="artwork"
+          seed={item.id || item.title}
           style={styles.image}
           contentFit="cover"
           transition={300}

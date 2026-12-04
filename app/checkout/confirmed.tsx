@@ -7,12 +7,12 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
 import { GoldButton } from '@/components/ui/GoldButton';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { orderService } from '@/services/orderService';
 import type { Order } from '@/types';
 
@@ -96,11 +96,7 @@ export default function OrderConfirmedScreen() {
               const imgUrl = item.productImage || item.imageUrl || item.product?.productImages?.[0] || item.product?.images?.[0];
               return (
                 <View key={idx} style={[styles.itemRow, idx < items.length - 1 && styles.itemBorder]}>
-                  {imgUrl ? (
-                    <Image source={{ uri: imgUrl }} style={styles.itemImg} />
-                  ) : (
-                    <View style={[styles.itemImg, { backgroundColor: Colors.bgInput }]} />
-                  )}
+                  <RemoteImage uri={imgUrl} kind="artwork" seed={String(item.productId || idx)} style={styles.itemImg} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.itemTitle}>{item.productName || item.title || item.product?.title || 'Artwork'}</Text>
                     <Text style={styles.itemSub}>Qty: {item.quantity || 1}</Text>

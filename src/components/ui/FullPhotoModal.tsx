@@ -1,6 +1,6 @@
 import { Modal, View, TouchableOpacity, StyleSheet, Dimensions, Text } from 'react-native';
-import { Image } from 'expo-image';
 import { Colors } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 
 const { width, height } = Dimensions.get('window');
 
@@ -18,7 +18,7 @@ export function FullPhotoModal({ uri, visible, onClose }: Props) {
           <Text style={styles.closeIcon}>✕</Text>
         </View>
         {uri ? (
-          <Image source={{ uri }} style={styles.image} contentFit="contain" />
+          <RemoteImage uri={uri} kind="avatar" style={styles.image} contentFit="contain" />
         ) : (
           <View style={styles.placeholder} />
         )}

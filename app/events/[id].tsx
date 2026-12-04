@@ -2,11 +2,11 @@ import { useState, useEffect } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
 import { GoldButton } from '@/components/ui/GoldButton';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import {
   EventService, ApiEventDetail,
   resolveEventImage, getCityName, formatEventDate,
@@ -55,7 +55,7 @@ export default function EventDetail() {
 
         {/* Hero */}
         <View style={styles.hero}>
-          <Image source={{ uri: bannerUri }} style={styles.heroImg} contentFit="cover" transition={300} />
+          <RemoteImage uri={bannerUri} kind="event" seed={event.id || event.title} style={styles.heroImg} contentFit="cover" transition={300} />
           <LinearGradient
             colors={['rgba(17,24,39,0.22)', 'transparent', 'rgba(17,24,39,0.55)']}
             style={StyleSheet.absoluteFill}
@@ -164,13 +164,7 @@ export default function EventDetail() {
             <>
               <Text style={styles.sectionTitle}>Organizer</Text>
               <View style={styles.organizerRow}>
-                {event.organizer.avatar ? (
-                  <Image source={{ uri: event.organizer.avatar }} style={styles.orgAvatar} contentFit="cover" />
-                ) : (
-                  <View style={[styles.orgAvatar, { backgroundColor: Colors.bgCard, alignItems: 'center', justifyContent: 'center' }]}>
-                    <Text style={{ fontSize: 18 }}>👤</Text>
-                  </View>
-                )}
+                <RemoteImage uri={event.organizer.avatar} kind="avatar" seed={event.organizer.name || 'Organizer'} style={styles.orgAvatar} contentFit="cover" />
                 <Text style={styles.orgName}>{event.organizer.name}</Text>
               </View>
             </>

@@ -3,7 +3,6 @@ import {
   View, Text, StyleSheet, TouchableOpacity, ScrollView,
   ActivityIndicator, FlatList, Dimensions,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -13,6 +12,7 @@ import { FeedService, FeedPost } from '@/services/feedService';
 import { ProductService } from '@/services/productService';
 import { useUser } from '@/context/AppContext';
 import { FullPhotoModal } from '@/components/ui/FullPhotoModal';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 
 const { width } = Dimensions.get('window');
 const POST_SIZE = (width - Spacing.md * 2 - Spacing.xs) / 2;
@@ -150,15 +150,13 @@ export default function PublicProfile() {
         {/* Profile header */}
         <LinearGradient colors={[Colors.creamSurface, Colors.bg]} style={styles.profileHeader}>
           <TouchableOpacity activeOpacity={0.9} onLongPress={() => setPhotoVisible(true)} delayLongPress={300}>
-            {profile.avatar ? (
-              <Image source={{ uri: profile.avatar }} style={styles.avatar} contentFit="cover" />
-            ) : (
-              <View style={[styles.avatar, styles.avatarPlaceholder]}>
-                <Text style={styles.avatarInitial}>
-                  {profile.name?.charAt(0)?.toUpperCase() || '?'}
-                </Text>
-              </View>
-            )}
+            <RemoteImage
+              uri={profile.avatar}
+              kind="avatar"
+              seed={profile.name || profile.username || id}
+              style={styles.avatar}
+              contentFit="cover"
+            />
           </TouchableOpacity>
           <FullPhotoModal uri={profile.avatar} visible={photoVisible} onClose={() => setPhotoVisible(false)} />
           <Text style={styles.name}>
@@ -248,13 +246,14 @@ export default function PublicProfile() {
                     router.push(`/feed/${item.id}` as any);
                   }
                 }}>
-                  {item.imageUrls?.[0] ? (
-                    <Image source={{ uri: item.imageUrls[0] }} style={styles.postImage} contentFit="cover" transition={200} />
-                  ) : (
-                    <View style={[styles.postImage, { backgroundColor: Colors.bgCard, justifyContent: 'center', alignItems: 'center' }]}>
-                      <Text style={{ color: Colors.creamFaint, fontSize: 24 }}>🖼</Text>
-                    </View>
-                  )}
+                  <RemoteImage
+                    uri={item.imageUrls?.[0]}
+                    kind={item.isProduct ? 'artwork' : 'post'}
+                    seed={String(item.id)}
+                    style={styles.postImage}
+                    contentFit="cover"
+                    transition={200}
+                  />
                   <LinearGradient
                     colors={['transparent', 'rgba(17,24,39,0.58)']}
                     style={styles.postOverlay}

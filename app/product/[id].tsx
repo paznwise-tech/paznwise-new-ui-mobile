@@ -3,18 +3,18 @@ import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
   Dimensions, Modal, ActivityIndicator, NativeSyntheticEvent, NativeScrollEvent, Alert,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Colors, Typography, Spacing, Radius, Shadow } from '@/constants/theme';
 import { GoldButton } from '@/components/ui/GoldButton';
 import { StarRow } from '@/components/ui/StarRow';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { useCart, useFavorites, useUser } from '@/context/AppContext';
 import { useProductDetail } from '@/hooks/useProducts';
 import { UserService, PublicUser } from '@/services/userService';
 import { ReviewService, Review } from '@/services/reviewService';
 import { ProductService } from '@/services/productService';
-import { resolveImageOrDefault, DEFAULT_IMAGE } from '@/utils/imageUrl';
+import { resolveImageOrDefault, getArtworkFallbackImage } from '@/utils/imageUrl';
 
 const { width } = Dimensions.get('window');
 
@@ -184,7 +184,7 @@ export default function ProductDetail() {
   const rawImages = [product.thumbnailUrl, ...(product.productImages ?? []), ...(product.images ?? [])]
     .filter((v): v is string => Boolean(v))
     .filter((v, i, a) => a.indexOf(v) === i);
-  const images = rawImages.length > 0 ? rawImages.map(getImageUrl) : [DEFAULT_IMAGE];
+  const images = rawImages.length > 0 ? rawImages.map(getImageUrl) : [getArtworkFallbackImage(product.id || product.title)];
 
   const coverImage = images[0];
 
@@ -207,9 +207,11 @@ export default function ProductDetail() {
             style={{ width, height: 380 }}
           >
             {images.map((uri, idx) => (
-              <Image
+              <RemoteImage
                 key={idx}
-                source={{ uri }}
+                uri={uri}
+                kind="artwork"
+                seed={`${product.id || product.title}-${idx}`}
                 style={{ width, height: 380 }}
                 contentFit="cover"
                 transition={300}
@@ -296,15 +298,13 @@ export default function ProductDetail() {
 
           {/* Seller strip */}
           <TouchableOpacity style={styles.artistStrip} onPress={() => router.push(`/profile/${product.sellerId}` as any)}>
-            {seller?.avatar ? (
-              <Image source={{ uri: seller.avatar }} style={styles.artistAvatar} contentFit="cover" />
-            ) : (
-              <View style={[styles.artistAvatar, styles.avatarPlaceholder]}>
-                <Text style={styles.avatarInitial}>
-                  {seller?.name ? seller.name.charAt(0).toUpperCase() : '?'}
-                </Text>
-              </View>
-            )}
+            <RemoteImage
+              uri={seller?.avatar}
+              kind="avatar"
+              seed={seller?.name || seller?.username || product.sellerId || 'Artist'}
+              style={styles.artistAvatar}
+              contentFit="cover"
+            />
             <View style={styles.artistInfo}>
               <Text style={styles.artistName}>
                 {seller ? (seller.name || seller.username || 'Artist') : (product.brand || 'View Profile')}
@@ -547,7 +547,7 @@ export default function ProductDetail() {
             <Text style={styles.modalSubheading}>This product has been added to your cart.</Text>
 
             <View style={styles.modalItem}>
-              <Image source={{ uri: coverImage }} style={styles.modalItemImg} contentFit="cover" />
+              <RemoteImage uri={coverImage} kind="artwork" seed={product.id || product.title} style={styles.modalItemImg} contentFit="cover" />
               <View style={styles.modalItemBody}>
                 <Text style={styles.modalItemTitle} numberOfLines={1}>{product.title}</Text>
                 <Text style={styles.modalItemPrice}>₹{product.price.toLocaleString('en-IN')}</Text>

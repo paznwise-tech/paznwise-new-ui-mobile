@@ -15,7 +15,7 @@ export const PerformerCard = React.memo(function PerformerCard({ item, onPress }
   return (
     <TouchableOpacity onPress={onPress} style={styles.card} activeOpacity={0.85}>
       <View style={styles.imageWrap}>
-        <RemoteImage uri={item.img} style={styles.image} contentFit="cover" transition={300} />
+        <RemoteImage uri={item.img} kind="performer" seed={item.type || item.id || item.name} style={styles.image} contentFit="cover" transition={300} />
         <LinearGradient colors={['transparent', 'rgba(17,24,39,0.55)']} style={styles.gradient} />
         <View style={styles.typeTag}>
           <Text style={styles.typeText}>{item.type}</Text>

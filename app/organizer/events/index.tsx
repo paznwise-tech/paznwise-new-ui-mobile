@@ -1,9 +1,9 @@
 import { View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator, RefreshControl } from 'react-native';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQuery } from '@tanstack/react-query';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { OrganizerService, type OrganizerEvent } from '@/services/organizerService';
 
 const STATUS_COLORS: Record<string, string> = {
@@ -37,11 +37,7 @@ export default function OrganizerEvents() {
         onPress={() => router.push(`/organizer/events/${item.id}` as any)}
       >
         <View style={styles.head}>
-          {item.bannerImage ? (
-            <Image source={{ uri: item.bannerImage }} style={styles.thumb} contentFit="cover" />
-          ) : (
-            <View style={[styles.thumb, { backgroundColor: Colors.bgInput }]} />
-          )}
+          <RemoteImage uri={item.bannerImage} kind="event" seed={item.id || item.title} style={styles.thumb} contentFit="cover" />
           <View style={{ flex: 1 }}>
             <Text style={styles.title} numberOfLines={2}>{item.title}</Text>
             {item.eventDate ? (

@@ -3,12 +3,12 @@ import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
   TextInput, KeyboardAvoidingView, Platform, ActivityIndicator,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
 import { GoldButton } from '@/components/ui/GoldButton';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { useCart } from '@/context/AppContext';
 import { CouponService, AppliedCoupon } from '@/services/couponService';
 
@@ -86,7 +86,7 @@ export default function Cart() {
             <View style={styles.items}>
               {cart.map(item => (
                 <View key={item.id} style={styles.cartItem}>
-                  <Image source={{ uri: item.img }} style={styles.itemImg} contentFit="cover" transition={200} />
+                  <RemoteImage uri={item.img} kind="artwork" seed={item.productId || item.id} style={styles.itemImg} contentFit="cover" transition={200} />
                   <View style={styles.itemBody}>
                     <Text style={styles.itemTitle} numberOfLines={2}>{item.title}</Text>
                     <Text style={styles.itemPrice}>
