@@ -1,5 +1,4 @@
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Alert } from 'react-native';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -9,6 +8,7 @@ import { useCallback, useMemo, useEffect, useState } from 'react';
 import { MessageService } from '@/services/messageService';
 import { FullPhotoModal } from '@/components/ui/FullPhotoModal';
 import { NotificationBell } from '@/components/ui/NotificationBell';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { useMySubscription } from '@/hooks/useSubscription';
 
 interface MenuItem {
@@ -248,15 +248,13 @@ export default function Profile() {
         <LinearGradient colors={[Colors.creamSurface, Colors.bg]} style={styles.profileHeader}>
           <View style={styles.avatarWrapper}>
             <TouchableOpacity activeOpacity={0.9} onLongPress={() => setPhotoVisible(true)} delayLongPress={300}>
-              {user.avatar ? (
-                <Image source={{ uri: user.avatar }} style={styles.avatar} contentFit="cover" />
-              ) : (
-                <View style={[styles.avatar, styles.avatarPlaceholder]}>
-                  <Text style={styles.avatarInitial}>
-                    {user.name?.charAt(0)?.toUpperCase() || '?'}
-                  </Text>
-                </View>
-              )}
+              <RemoteImage
+                uri={user.avatar}
+                kind="avatar"
+                seed={user.name || user.username || 'User'}
+                style={styles.avatar}
+                contentFit="cover"
+              />
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.editAvatarBtn}

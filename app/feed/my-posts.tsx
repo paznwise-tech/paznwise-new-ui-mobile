@@ -5,8 +5,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { Image } from 'expo-image';
 import { Colors, Typography, Spacing, Radius, Shadow } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { useMyPosts } from '@/hooks/usePosts';
 import { resolveImageOrDefault } from '@/utils/imageUrl';
 
@@ -82,8 +82,10 @@ export default function MyPosts() {
           }
           renderItem={({ item }) => (
             <View style={styles.card}>
-              <Image
-                source={{ uri: resolveImageOrDefault(item.imageUrls?.[0]) }}
+              <RemoteImage
+                uri={resolveImageOrDefault(item.imageUrls?.[0])}
+                kind="post"
+                seed={String(item.id)}
                 style={styles.image}
                 contentFit="cover"
               />

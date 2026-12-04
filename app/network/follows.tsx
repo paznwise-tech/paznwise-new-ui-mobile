@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, FlatList, ActivityIndicator } from 'react-native';
-import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { UserService, FollowUser } from '@/services/userService';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 
 export default function FollowsList() {
   const { type, userId } = useLocalSearchParams<{ type: 'followers' | 'following'; userId: string }>();
@@ -51,8 +51,10 @@ export default function FollowsList() {
         isVerified: item.isVerified ? '1' : '0',
       },
     } as any)}>
-      <Image
-        source={{ uri: item.avatar || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop' }}
+      <RemoteImage
+        uri={item.avatar}
+        kind="avatar"
+        seed={item.name || item.id}
         style={styles.avatar}
         contentFit="cover"
       />

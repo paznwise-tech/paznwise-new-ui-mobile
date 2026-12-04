@@ -3,10 +3,10 @@ import {
   View, Text, StyleSheet, FlatList, TouchableOpacity,
   TextInput, ActivityIndicator, Dimensions,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import {
   SearchService, resolveMedia,
   type UserResult, type ProductResult, type EventResult, type PostResult,
@@ -17,10 +17,6 @@ const { width } = Dimensions.get('window');
 
 const TABS = ['All', 'Art', 'Events', 'Artists', 'Posts'] as const;
 type Tab = typeof TABS[number];
-
-const PLACEHOLDER_AVATAR = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop';
-
-const FALLBACK_IMG = 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=200';
 
 export default function GlobalSearch() {
   // Pre-filled when arriving from the feed's filter box.
@@ -75,8 +71,10 @@ export default function GlobalSearch() {
       onPress={() => router.push(`/artist/${item.id}` as any)}
       activeOpacity={0.8}
     >
-      <Image
-        source={{ uri: item.avatar ?? PLACEHOLDER_AVATAR }}
+      <RemoteImage
+        uri={item.avatar}
+        kind="avatar"
+        seed={item.name || item.id}
         style={styles.artistAvatar}
         contentFit="cover"
         transition={200}
@@ -98,8 +96,10 @@ export default function GlobalSearch() {
       onPress={() => router.push(`/events/${item.id}` as any)}
       activeOpacity={0.8}
     >
-      <Image
-        source={{ uri: resolveMedia(item.img) ?? FALLBACK_IMG }}
+      <RemoteImage
+        uri={resolveMedia(item.img)}
+        kind="event"
+        seed={item.id || item.title}
         style={styles.eventImg}
         contentFit="cover"
         transition={200}
@@ -131,8 +131,10 @@ export default function GlobalSearch() {
       onPress={() => router.push(`/product/${item.id}` as any)}
       activeOpacity={0.8}
     >
-      <Image
-        source={{ uri: resolveMedia(item.images?.[0]) ?? FALLBACK_IMG }}
+      <RemoteImage
+        uri={resolveMedia(item.images?.[0])}
+        kind="artwork"
+        seed={item.id || item.title}
         style={styles.artworkImg}
         contentFit="cover"
         transition={200}
@@ -151,8 +153,10 @@ export default function GlobalSearch() {
       onPress={() => router.push(`/feed/${item.id}` as any)}
       activeOpacity={0.8}
     >
-      <Image
-        source={{ uri: resolveMedia(item.imageUrl) ?? FALLBACK_IMG }}
+      <RemoteImage
+        uri={resolveMedia(item.imageUrl)}
+        kind="post"
+        seed={item.id || item.title}
         style={styles.eventImg}
         contentFit="cover"
         transition={200}

@@ -39,6 +39,8 @@ export default function ProductCard({ product, style, onPress }: ProductCardProp
       <View style={styles.imageContainer}>
         <RemoteImage
           uri={coverImage}
+          kind="artwork"
+          seed={product.id || product.title}
           style={styles.image}
           contentFit="cover"
           transition={200}

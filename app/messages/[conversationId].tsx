@@ -8,6 +8,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { useUser } from '@/context/AppContext';
 import { MessageService, Message } from '@/services/messageService';
 import { connectSocket, getSocket } from '@/services/socket';
@@ -344,7 +345,7 @@ export default function ChatScreen() {
           {deleted ? (
             <Text style={[styles.deletedText, mine && { color: Colors.bg }]}>🚫 This message was deleted</Text>
           ) : isImage ? (
-            <Image source={{ uri: item.imageUrl }} style={styles.msgImage} contentFit="cover" />
+            <RemoteImage uri={item.imageUrl} kind="post" style={styles.msgImage} contentFit="cover" />
           ) : (
             <Text style={[styles.msgText, mine && styles.msgTextMine]}>{item.message}</Text>
           )}
@@ -366,13 +367,7 @@ export default function ChatScreen() {
             activeOpacity={0.8}
             onPress={() => otherUserId && router.push(`/profile/${otherUserId}` as any)}
           >
-            {avatar ? (
-              <Image source={{ uri: avatar }} style={styles.headerAvatar} contentFit="cover" />
-            ) : (
-              <View style={[styles.headerAvatar, styles.avatarFallback]}>
-                <Text style={styles.avatarInitial}>{name.charAt(0).toUpperCase()}</Text>
-              </View>
-            )}
+            <RemoteImage uri={avatar} kind="avatar" seed={name} style={styles.headerAvatar} contentFit="cover" />
             <View style={{ flex: 1 }}>
               <Text style={styles.headerName} numberOfLines={1}>{name}</Text>
               {otherTyping && <Text style={styles.typingText}>typing…</Text>}

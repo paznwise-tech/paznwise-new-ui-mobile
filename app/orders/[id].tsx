@@ -8,16 +8,16 @@ import {
   ActivityIndicator,
   Alert,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { orderService } from '@/services/orderService';
 import { useQueryClient } from '@tanstack/react-query';
 import { cartKeys } from '@/hooks/useCartQueries';
 import { downloadInvoice } from '@/utils/invoice';
 import type { Order } from '@/types';
-import { resolveImageOrDefault } from '@/utils/imageUrl';
+import { resolveImageUrl } from '@/utils/imageUrl';
 
 const ORDER_STEPS = [
   { key: 'PLACED', label: 'Order Placed', desc: 'Received & verified by Paznwise' },
@@ -190,13 +190,13 @@ export default function OrderDetailTrackingScreen() {
           <Text style={styles.sectionTitle}>Order Items</Text>
           {items.map((item, idx) => {
             // Resolved rather than used raw: these are often bare S3 keys.
-            const imgUrl = resolveImageOrDefault(
+            const imgUrl = resolveImageUrl(
               item.productImage ?? item.imageUrl ??
               item.product?.productImages?.[0] ?? item.product?.images?.[0],
             );
             return (
               <View key={idx} style={[styles.itemRow, idx < items.length - 1 && styles.itemBorder]}>
-                <Image source={{ uri: imgUrl }} style={styles.itemImg} contentFit="cover" />
+                <RemoteImage uri={imgUrl} kind="artwork" seed={String(item.productId || idx)} style={styles.itemImg} contentFit="cover" />
                 <View style={{ flex: 1 }}>
                   <Text style={styles.itemTitle}>{item.productName || item.title || item.product?.title || 'Artwork'}</Text>
                   <Text style={styles.itemSub}>Qty: {item.quantity || 1}</Text>

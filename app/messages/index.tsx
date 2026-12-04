@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity, TextInput, ActivityIndicator, RefreshControl } from 'react-native';
-import { Image } from 'expo-image';
 import { router, useFocusEffect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { useUser } from '@/context/AppContext';
 import { MessageService, Conversation, getOtherParticipant, buildConversationId } from '@/services/messageService';
 import { UserService, PublicUser } from '@/services/userService';
@@ -254,13 +254,7 @@ export default function Messages() {
                   return (
                     <TouchableOpacity key={p.id} style={styles.convo} activeOpacity={0.8} onPress={() => openUser(p)}>
                       <View style={styles.avatarWrap}>
-                        {p.avatar ? (
-                          <Image source={{ uri: p.avatar }} style={styles.avatar} contentFit="cover" />
-                        ) : (
-                          <View style={[styles.avatar, styles.avatarFallback]}>
-                            <Text style={styles.avatarInitial}>{name.charAt(0).toUpperCase()}</Text>
-                          </View>
-                        )}
+                        <RemoteImage uri={p.avatar} kind="avatar" seed={name} style={styles.avatar} contentFit="cover" />
                       </View>
                       <View style={styles.convoBody}>
                         <View style={styles.nameRow}>
@@ -293,13 +287,7 @@ export default function Messages() {
             return (
               <TouchableOpacity style={styles.convo} activeOpacity={0.8} onPress={() => openConversation(item)}>
                 <View style={styles.avatarWrap}>
-                  {avatar ? (
-                    <Image source={{ uri: avatar }} style={styles.avatar} contentFit="cover" />
-                  ) : (
-                    <View style={[styles.avatar, styles.avatarFallback]}>
-                      <Text style={styles.avatarInitial}>{name.charAt(0).toUpperCase()}</Text>
-                    </View>
-                  )}
+                  <RemoteImage uri={avatar} kind="avatar" seed={name} style={styles.avatar} contentFit="cover" />
                 </View>
                 <View style={styles.convoBody}>
                   <View style={styles.convoHeader}>

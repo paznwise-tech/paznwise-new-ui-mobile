@@ -3,11 +3,11 @@ import {
   View, Text, StyleSheet, FlatList, TouchableOpacity,
   ActivityIndicator, Alert, RefreshControl,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { EventService, resolveEventImage, formatEventDate } from '@/services/eventService';
 
 /** Approval state decides whether an event is visible to buyers at all. */
@@ -68,8 +68,10 @@ export default function ArtistEvents() {
           activeOpacity={0.85}
           onPress={() => router.push(`/artist/events/${item.id}` as any)}
         >
-          <Image
-            source={{ uri: resolveEventImage(item.bannerImage ?? item.eventImages?.[0], item.id) }}
+          <RemoteImage
+            uri={resolveEventImage(item.bannerImage ?? item.eventImages?.[0], item.id)}
+            kind="event"
+            seed={String(item.id)}
             style={styles.thumb}
             contentFit="cover"
           />

@@ -1,9 +1,9 @@
 import { View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator, RefreshControl } from 'react-native';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQuery } from '@tanstack/react-query';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { ProductService, type MerchandiseRoyalty } from '@/services/productService';
 import { resolveImageUrl } from '@/utils/imageUrl';
 
@@ -33,11 +33,7 @@ export default function MerchandiseRoyalties() {
       activeOpacity={0.85}
       onPress={() => item.productId && router.push(`/product/${item.productId}` as any)}
     >
-      {resolveImg(item.thumbnailUrl) ? (
-        <Image source={{ uri: resolveImg(item.thumbnailUrl) }} style={styles.thumb} contentFit="cover" />
-      ) : (
-        <View style={[styles.thumb, { backgroundColor: Colors.bgInput }]} />
-      )}
+      <RemoteImage uri={resolveImg(item.thumbnailUrl)} kind="artwork" seed={item.productId || item.title} style={styles.thumb} contentFit="cover" />
       <View style={{ flex: 1 }}>
         <Text style={styles.title} numberOfLines={2}>{item.title}</Text>
         <Text style={styles.rate}>{Math.round(item.currentRate * 100)}% royalty rate</Text>

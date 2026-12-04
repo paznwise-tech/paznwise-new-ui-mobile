@@ -3,10 +3,10 @@ import {
   View, Text, StyleSheet, FlatList, TouchableOpacity, Alert,
   ActivityIndicator, RefreshControl,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import {
   EventService, ApiEventTicket,
   resolveEventImage, getCityName, formatEventDate,
@@ -72,7 +72,7 @@ export default function MyEventTickets() {
 
     return (
       <View style={styles.card}>
-        <Image source={{ uri: imgUri }} style={styles.cardImg} contentFit="cover" transition={300} />
+        <RemoteImage uri={imgUri} kind="event" seed={evt?.id || evt?.title} style={styles.cardImg} contentFit="cover" transition={300} />
 
         {/* Ticket stub line */}
         <View style={styles.stubLine}>

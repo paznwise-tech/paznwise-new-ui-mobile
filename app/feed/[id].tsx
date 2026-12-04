@@ -4,10 +4,10 @@ import {
   FlatList, Dimensions, ActivityIndicator, TextInput,
   Platform, KeyboardAvoidingView,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { useFeed, useUser } from '@/context/AppContext';
 import { FeedPost, FeedArtist, FeedService } from '@/services/feedService';
 import { UserService } from '@/services/userService';
@@ -55,16 +55,14 @@ function ImageCarousel({ urls, onDoubleTap }: { urls: string[]; onDoubleTap?: ()
 
   if (urls.length === 0) {
     return (
-      <View style={styles.imagePlaceholder}>
-        <Text style={{ color: Colors.creamFaint, fontSize: 40 }}>🖼</Text>
-      </View>
+      <RemoteImage uri={undefined} kind="post" style={styles.heroImage} contentFit="cover" transition={300} />
     );
   }
 
   if (urls.length === 1) {
     return (
       <TouchableOpacity activeOpacity={1} onPress={handlePress}>
-        <Image source={{ uri: urls[0] }} style={styles.heroImage} contentFit="cover" transition={300} />
+        <RemoteImage uri={urls[0]} kind="post" style={styles.heroImage} contentFit="cover" transition={300} />
       </TouchableOpacity>
     );
   }
@@ -79,9 +77,9 @@ function ImageCarousel({ urls, onDoubleTap }: { urls: string[]; onDoubleTap?: ()
         keyExtractor={(_, i) => String(i)}
         onScroll={e => setActive(Math.round(e.nativeEvent.contentOffset.x / width))}
         scrollEventThrottle={16}
-        renderItem={({ item }) => (
+        renderItem={({ item, index }) => (
           <TouchableOpacity activeOpacity={1} onPress={handlePress}>
-            <Image source={{ uri: item }} style={styles.heroImage} contentFit="cover" transition={300} />
+            <RemoteImage uri={item} kind="post" seed={String(index)} style={styles.heroImage} contentFit="cover" transition={300} />
           </TouchableOpacity>
         )}
       />
@@ -115,13 +113,7 @@ function CommentItem({
   return (
     <View style={cStyles.item}>
       <TouchableOpacity onPress={() => router.push({ pathname: '/profile/[id]', params: { id: comment.userId, name: displayName, username: u?.username ?? '', avatar: avatarUri ?? '' } } as any)}>
-        {avatarUri ? (
-          <Image source={{ uri: avatarUri }} style={cStyles.avatar} contentFit="cover" />
-        ) : (
-          <View style={[cStyles.avatar, cStyles.avatarFallback]}>
-            <Text style={cStyles.avatarInitial}>{initial}</Text>
-          </View>
-        )}
+        <RemoteImage uri={avatarUri} kind="avatar" seed={displayName} style={cStyles.avatar} contentFit="cover" />
       </TouchableOpacity>
 
       <View style={{ flex: 1 }}>
@@ -162,13 +154,7 @@ function CommentItem({
               return (
                 <View key={reply._id} style={cStyles.replyItem}>
                   <TouchableOpacity onPress={() => router.push({ pathname: '/profile/[id]', params: { id: reply.userId, name: rName, username: ru?.username ?? '', avatar: ru?.avatar ?? '' } } as any)}>
-                    {ru?.avatar ? (
-                      <Image source={{ uri: ru.avatar }} style={cStyles.replyAvatar} contentFit="cover" />
-                    ) : (
-                      <View style={[cStyles.replyAvatar, cStyles.avatarFallback]}>
-                        <Text style={cStyles.replyAvatarInitial}>{rInitial}</Text>
-                      </View>
-                    )}
+                    <RemoteImage uri={ru?.avatar} kind="avatar" seed={rName} style={cStyles.replyAvatar} contentFit="cover" />
                   </TouchableOpacity>
                   <View style={{ flex: 1 }}>
                     <View style={cStyles.row}>
@@ -545,11 +531,7 @@ export default function FeedPostDetail() {
             onPress={() => artistId && router.push({ pathname: '/profile/[id]', params: { id: artistId, name: displayName, username: username ?? '', avatar: avatarUri ?? '', isVerified: isVerified ? '1' : '0' } } as any)}
             activeOpacity={0.75}
           >
-            {avatarUri ? (
-              <Image source={{ uri: avatarUri }} style={styles.artistAvatar} contentFit="cover" />
-            ) : (
-              <View style={[styles.artistAvatar, { backgroundColor: Colors.bgCard }]} />
-            )}
+            <RemoteImage uri={avatarUri} kind="avatar" seed={displayName} style={styles.artistAvatar} contentFit="cover" />
             <View style={{ flex: 1 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                 <Text style={styles.artistName}>{displayName}</Text>
@@ -701,15 +683,7 @@ export default function FeedPostDetail() {
             </View>
           )}
           <View style={styles.commentBar}>
-            {user.avatar ? (
-              <Image source={{ uri: user.avatar }} style={styles.commentAvatar} contentFit="cover" />
-            ) : (
-              <View style={[styles.commentAvatar, { backgroundColor: Colors.bgCard }]}>
-                <Text style={{ color: Colors.gold, fontSize: 14 }}>
-                  {(user.name || 'Y')[0]?.toUpperCase()}
-                </Text>
-              </View>
-            )}
+            <RemoteImage uri={user.avatar} kind="avatar" seed={user.name || 'You'} style={styles.commentAvatar} contentFit="cover" />
             <TextInput
               ref={commentInputRef}
               value={comment}

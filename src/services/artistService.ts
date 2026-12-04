@@ -1,5 +1,5 @@
 import { fetchApi} from './api';
-import { resolveImageUrl } from '@/utils/imageUrl';
+import { resolveImageUrl, getPerformerFallbackImage } from '@/utils/imageUrl';
 import { Performer } from '@/types';
 import { ApiResponse } from '@/types';
 
@@ -61,7 +61,8 @@ function resolveServiceImage(s: ApiArtistService, name: string): string {
   const cover = s.coverImages?.find(Boolean);
   const sample = s.sampleWorkUrls?.find(u => u && !VIDEO_HOST_RE.test(u));
   const src = cover ?? sample ?? s.artist?.picture ?? s.categories?.[0]?.iconUrl;
-  return src ? toAbsolute(src) : fallbackAvatar(name);
+  const categoryHint = s.categories?.[0]?.name ?? s.title ?? name;
+  return src ? toAbsolute(src) : getPerformerFallbackImage(categoryHint);
 }
 
 function resolvePrice(s: ApiArtistService): string {

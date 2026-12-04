@@ -1,5 +1,5 @@
 import { fetchApi } from './api';
-import { resolveImageUrl } from '@/utils/imageUrl';
+import { resolveImageUrl, getHeroFallbackImage } from '@/utils/imageUrl';
 
 /**
  * Catalogue taxonomy and homepage content.
@@ -50,10 +50,9 @@ export interface PerformerCategory {
   label: string;
 }
 
-/** Hero slides are promotional; an on-theme photo beats an empty frame. */
-function resolveImage(url: string | null | undefined): string {
-  return resolveImageUrl(url)
-    || 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800&h=500&fit=crop';
+/** Hero slides are promotional; a curated server photo beats an empty frame. */
+function resolveImage(url: string | null | undefined, seed: string | number = ''): string {
+  return resolveImageUrl(url) || getHeroFallbackImage(seed);
 }
 
 // The API has no colour for a category, but the chips are colour-coded.
@@ -119,7 +118,7 @@ export const TaxonomyService = {
       id: String(s.id ?? s._id ?? ''),
       title: s.title ?? s.heading ?? '',
       caption: s.caption ?? s.subtitle ?? s.description ?? '',
-      img: resolveImage(s.image ?? s.imageUrl ?? s.img ?? s.bannerImage),
+      img: resolveImage(s.image ?? s.imageUrl ?? s.img ?? s.bannerImage, s.id ?? s.title ?? ''),
       eyebrow: s.eyebrow ?? undefined,
       ctaLabel: s.ctaLabel ?? undefined,
       ctaLink: s.ctaLink ?? s.link ?? undefined,

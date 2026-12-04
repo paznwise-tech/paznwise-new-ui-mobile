@@ -3,12 +3,12 @@ import {
   View, Text, StyleSheet, FlatList, TouchableOpacity,
   ActivityIndicator, Alert, RefreshControl,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import {
   rentalService, rentalStatusLabel,
   type RentalBookingItem, type DepositStatus,
@@ -139,11 +139,7 @@ export default function ArtistRentals() {
     return (
       <View style={styles.card}>
         <View style={styles.head}>
-          {item.product?.thumbnailUrl ? (
-            <Image source={{ uri: item.product.thumbnailUrl }} style={styles.thumb} contentFit="cover" />
-          ) : (
-            <View style={[styles.thumb, { backgroundColor: Colors.bgInput }]} />
-          )}
+          <RemoteImage uri={item.product?.thumbnailUrl} kind="artwork" seed={item.id} style={styles.thumb} contentFit="cover" />
           <View style={{ flex: 1 }}>
             <Text style={styles.title} numberOfLines={1}>{item.product?.title ?? 'Artwork'}</Text>
             <Text style={styles.meta}>

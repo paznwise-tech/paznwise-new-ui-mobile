@@ -8,10 +8,10 @@ import {
   ActivityIndicator,
   RefreshControl,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { rentalService, type RentalBookingItem } from '@/services/rentalService';
 
 export default function MyRentalsScreen() {
@@ -54,11 +54,7 @@ export default function MyRentalsScreen() {
         </View>
 
         <View style={styles.bodyRow}>
-          {item.product?.thumbnailUrl ? (
-            <Image source={{ uri: item.product.thumbnailUrl }} style={styles.artworkImg} />
-          ) : (
-            <View style={[styles.artworkImg, { backgroundColor: Colors.bgInput }]} />
-          )}
+          <RemoteImage uri={item.product?.thumbnailUrl} kind="artwork" seed={item.id} style={styles.artworkImg} />
 
           <View style={{ flex: 1 }}>
             <Text style={styles.productTitle}>{item.product?.title || 'Rented Artwork'}</Text>

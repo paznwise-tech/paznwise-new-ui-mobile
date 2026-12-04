@@ -7,12 +7,12 @@ import {
   TouchableOpacity,
   RefreshControl,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { orderService } from '@/services/orderService';
-import { resolveImageUrl, DEFAULT_IMAGE } from '@/utils/imageUrl';
+import { resolveImageUrl } from '@/utils/imageUrl';
 import type { Order, OrderItem } from '@/types';
 
 // ─── Status vocabulary ────────────────────────────────────────────────────────
@@ -107,7 +107,7 @@ function ThumbStack({ items }: { items: OrderItem[] }) {
         it?.imageUrl ??
         it?.product?.productImages?.[0] ??
         it?.product?.images?.[0],
-    ) || DEFAULT_IMAGE;
+    ) || undefined;
 
   if (shown.length === 0) {
     return <View style={[styles.thumb, styles.thumbEmpty]} />;
@@ -116,9 +116,11 @@ function ThumbStack({ items }: { items: OrderItem[] }) {
   return (
     <View style={styles.stack}>
       {shown.map((it, i) => (
-        <Image
+        <RemoteImage
           key={String(it?.id ?? i)}
-          source={{ uri: uriFor(it) }}
+          uri={uriFor(it)}
+          kind="artwork"
+          seed={String(it?.id ?? i)}
           style={[styles.thumb, i > 0 && { marginLeft: -18 }, { zIndex: shown.length - i }]}
           contentFit="cover"
           transition={180}

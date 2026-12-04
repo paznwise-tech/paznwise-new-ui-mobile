@@ -1,11 +1,11 @@
 // Onboarding — 3 slides showcasing Indian art heritage
 import { useState, useRef } from 'react';
 import { View, Text, StyleSheet, Dimensions, FlatList, TouchableOpacity, ViewToken } from 'react-native';
-import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Colors, Typography, Spacing } from '@/constants/theme';
 import { GoldButton } from '@/components/ui/GoldButton';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { StatusBar } from 'expo-status-bar';
 
 const { width, height } = Dimensions.get('window');
@@ -65,7 +65,7 @@ export default function Onboarding() {
         keyExtractor={i => i.id}
         renderItem={({ item }) => (
           <View style={styles.slide}>
-            <Image source={{ uri: item.img }} style={styles.bg} contentFit="cover" />
+            <RemoteImage uri={item.img} kind="artwork" seed={item.id} style={styles.bg} contentFit="cover" />
             <LinearGradient
               colors={['rgba(255,255,255,0.1)', 'rgba(255,255,255,0.88)', Colors.bg]}
               locations={[0, 0.55, 1]}

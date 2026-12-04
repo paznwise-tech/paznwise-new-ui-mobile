@@ -3,18 +3,15 @@ import {
   View, Text, StyleSheet, ScrollView, FlatList,
   TouchableOpacity, Dimensions, ActivityIndicator,
 } from 'react-native';
-import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Colors, Typography, Spacing, Radius } from '@/constants/theme';
+import { RemoteImage } from '@/components/ui/RemoteImage';
 import { UserService, PublicUser } from '@/services/userService';
 import { EventService } from '@/services/eventService';
 import type { Event } from '@/types';
 
 const { width } = Dimensions.get('window');
-
-const PLACEHOLDER_COVER  = 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800&h=300&fit=crop';
-const PLACEHOLDER_AVATAR = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop';
 
 export default function ArtistProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -84,14 +81,14 @@ export default function ArtistProfile() {
   const name        = profile?.name           || 'Artist';
   const bio         = profile?.bio            || '';
   const location    = profile?.location       || '';
-  const avatarUri   = profile?.avatar         || PLACEHOLDER_AVATAR;
+  const avatarUri   = profile?.avatar;
   const posts       = (profile?.posts ?? []) as any[];
   const followers   = profile?.followersCount  ?? 0;
   const followingCt = profile?.followingCount  ?? 0;
   const postsCount  = profile?.postsCount      ?? 0;
   const totalLikes  = profile?.totalLikes      ?? 0;
 
-  const coverImg    = posts[0]?.imageUrls?.[0] ?? posts[0]?.mediaUrls?.[0] ?? PLACEHOLDER_COVER;
+  const coverImg    = posts[0]?.imageUrls?.[0] ?? posts[0]?.mediaUrls?.[0];
 
   const fmtCount = (n: number) =>
     n >= 1000 ? `${(n / 1000).toFixed(1)}K` : String(n);
@@ -102,7 +99,7 @@ export default function ArtistProfile() {
 
         {/* Cover banner */}
         <View style={styles.cover}>
-          <Image source={{ uri: coverImg }} style={styles.coverImg} contentFit="cover" transition={300} />
+          <RemoteImage uri={coverImg} kind="artwork" seed={name || id} style={styles.coverImg} contentFit="cover" transition={300} />
           <LinearGradient colors={['rgba(17,24,39,0.18)', 'rgba(17,24,39,0.55)']} style={StyleSheet.absoluteFill} />
           <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
             <Text style={styles.backIcon}>←</Text>
@@ -111,7 +108,7 @@ export default function ArtistProfile() {
 
         {/* Avatar + info */}
         <View style={styles.profileSection}>
-          <Image source={{ uri: avatarUri }} style={styles.avatar} contentFit="cover" />
+          <RemoteImage uri={avatarUri} kind="avatar" seed={name || id} style={styles.avatar} contentFit="cover" />
           <View style={styles.profileInfo}>
             <View style={styles.nameRow}>
               <Text style={styles.name}>{name}</Text>
@@ -194,7 +191,7 @@ export default function ArtistProfile() {
                 const imgUri = p.imageUrls?.[0] ?? p.mediaUrls?.[0] ?? '';
                 return (
                   <TouchableOpacity style={styles.postCard} activeOpacity={0.85}>
-                    <Image source={{ uri: imgUri }} style={styles.postImg} contentFit="cover" transition={200} />
+                    <RemoteImage uri={imgUri} kind="post" seed={String(p.id)} style={styles.postImg} contentFit="cover" transition={200} />
                     {p.title ? (
                       <Text style={styles.postTitle} numberOfLines={1}>{p.title}</Text>
                     ) : null}
@@ -230,7 +227,7 @@ export default function ArtistProfile() {
                   style={styles.eventRow}
                   onPress={() => router.push(`/events/${e.id}` as any)}
                 >
-                  <Image source={{ uri: e.img }} style={styles.eventThumb} contentFit="cover" />
+                  <RemoteImage uri={e.img} kind="event" seed={e.id || e.title} style={styles.eventThumb} contentFit="cover" />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.eventTitle} numberOfLines={1}>{e.title}</Text>
                     <Text style={styles.eventMeta}>
