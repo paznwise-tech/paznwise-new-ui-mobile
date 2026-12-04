@@ -51,7 +51,13 @@ function TabIcon({ focused, kind, label }: { focused: boolean; kind: TabKind; la
   return (
     <View style={styles.tabItem}>
       <TabGlyph kind={kind} color={color} />
-      <Text style={[styles.tabLabel, focused && styles.tabLabelActive]}>{label}</Text>
+      <Text
+        style={[styles.tabLabel, focused && styles.tabLabelActive]}
+        numberOfLines={1}
+        maxFontSizeMultiplier={1.2}
+      >
+        {label}
+      </Text>
       {focused && <View style={styles.activeDot} />}
     </View>
   );
@@ -78,6 +84,10 @@ export default function TabLayout() {
           <View style={[StyleSheet.absoluteFill, styles.tabBarBg]} />
         ),
         tabBarShowLabel: false,
+        // The label is drawn inside the icon slot, which React Navigation
+        // sizes for a ~31px icon. That wrapped "Events" and "Profile" onto
+        // two lines; give the slot the tab's full width.
+        tabBarIconStyle: { width: '100%' },
       }}
     >
       <Tabs.Screen
