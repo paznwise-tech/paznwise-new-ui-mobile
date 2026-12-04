@@ -251,18 +251,40 @@ export default function FeedPostDetail() {
 
   const commentInputRef = useRef<ComponentRef<typeof TextInput>>(null);
 
-  // Find post from cached lists
+  const [loadError, setLoadError] = useState(false);
+
+  // Use the cached post when this one is already in a loaded feed list;
+  // otherwise fetch it. Posts opened from someone's profile, a notification
+  // or a shared link are usually not cached, and the screen used to wait on
+  // its spinner forever.
   useEffect(() => {
     const found =
       feedPosts.find(p => p.id === postId) ??
       trendingPosts.find(p => p.id === postId) ??
       followingPosts.find(p => p.id === postId) ??
       null;
-    setPost(found);
     if (found) {
+      setPost(found);
+      setLoadError(false);
       setIsSaved(found.isSaved ?? false);
       if (found.artist) setArtist(found.artist);
+      return;
     }
+    if (!Number.isFinite(postId)) {
+      setLoadError(true);
+      return;
+    }
+    let cancelled = false;
+    setLoadError(false);
+    FeedService.getPostById(postId)
+      .then(fetched => {
+        if (cancelled) return;
+        setPost(fetched);
+        setIsSaved(fetched.isSaved ?? false);
+        if (fetched.artist) setArtist(fetched.artist);
+      })
+      .catch(() => { if (!cancelled) setLoadError(true); });
+    return () => { cancelled = true; };
   }, [postId, feedPosts, trendingPosts, followingPosts]);
 
   // Fetch artist profile if not attached to post
@@ -489,8 +511,19 @@ export default function FeedPostDetail() {
 
   if (!post) {
     return (
-      <View style={{ flex: 1, backgroundColor: Colors.bg, justifyContent: 'center', alignItems: 'center' }}>
-        <ActivityIndicator color={Colors.gold} />
+      <View style={{ flex: 1, backgroundColor: Colors.bg, justifyContent: 'center', alignItems: 'center', padding: Spacing.lg }}>
+        {loadError ? (
+          <>
+            <Text style={{ ...Typography.body, textAlign: 'center', marginBottom: Spacing.md }}>
+              This post could not be loaded. It may have been removed.
+            </Text>
+            <TouchableOpacity onPress={() => router.back()}>
+              <Text style={{ ...Typography.bodySemibold, color: Colors.gold }}>Go back</Text>
+            </TouchableOpacity>
+          </>
+        ) : (
+          <ActivityIndicator color={Colors.gold} />
+        )}
       </View>
     );
   }
