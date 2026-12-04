@@ -2,15 +2,16 @@
   "expo": {
     "name": "Paznwise",
     "slug": "paznwise",
+    "owner": "defigosolutions",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon-app.png",
-    "userInterfaceStyle": "dark",
-    "backgroundColor": "#0D1B2A",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFFFFF",
     "splash": {
-      "image": "./assets/images/icon-app.png",
+      "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0D1B2A"
+      "backgroundColor": "#FFFFFF"
     },
     "assetBundlePatterns": [
       "**/*"
@@ -21,7 +22,11 @@
     },
     "android": {
       "package": "com.paznwise.app",
-      "statusBarColor": "#0D1B2A",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon-foreground.png",
+        "backgroundColor": "#CFEDE2"
+      },
+      "statusBarColor": "#FFFFFF",
       "permissions": [
         "android.permission.RECORD_AUDIO"
       ]
@@ -47,12 +52,12 @@
     },
     "extra": {
       "router": {},
-      "eas": {
-        "projectId": "316c43de-fa2a-4f41-924d-3e4dce68b859"
-      },
       "apiBaseUrl": "https://paznwise.gujberry.com",
       "mediaBaseUrl": "https://bucket-6ywfl4.s3.ap-south-1.amazonaws.com",
-      "appEnv": "production"
+      "appEnv": "production",
+      "eas": {
+        "projectId": "24bbc363-0f2c-42ef-a521-59b2c10baa47"
+      }
     }
   }
 }
