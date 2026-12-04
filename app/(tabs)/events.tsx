@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   cityChipActive: { backgroundColor: Colors.primaryLight, borderColor: Colors.primary },
   cityText: { ...Typography.caption, fontSize: 11, color: Colors.creamDim },
   cityTextActive: { color: Colors.primary, fontFamily: 'Inter_600SemiBold' },
-  list: { paddingHorizontal: Spacing.md, paddingBottom: 100, gap: Spacing.sm },
+  list: { paddingHorizontal: Spacing.md, paddingBottom: Spacing.lg, gap: Spacing.sm },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: Spacing.xl },
   errorText: { ...Typography.body, fontSize: 14, color: Colors.error, textAlign: 'center' },
   empty: { padding: Spacing.xxl, alignItems: 'center', gap: Spacing.md },

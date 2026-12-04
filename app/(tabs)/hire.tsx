@@ -131,6 +131,6 @@ const styles = StyleSheet.create({
   typeChipActive: { borderColor: Colors.darkPill, backgroundColor: Colors.darkPill },
   typeEmoji: { fontSize: 18 },
   typeLabel: { ...Typography.bodySemibold, fontSize: 11, color: Colors.creamDim },
-  grid: { paddingHorizontal: Spacing.md, paddingBottom: 100, gap: Spacing.sm },
+  grid: { paddingHorizontal: Spacing.md, paddingBottom: Spacing.lg, gap: Spacing.sm },
   row: { gap: Spacing.sm, justifyContent: 'space-between' },
 });
