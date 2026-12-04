@@ -2,6 +2,7 @@ import { fetchApi} from './api';
 import { resolveImageUrl, getPerformerFallbackImage } from '@/utils/imageUrl';
 import { Performer } from '@/types';
 import { ApiResponse } from '@/types';
+import { formFile } from '@/utils/formFile';
 
 export interface ApiArtistService {
   id: string;
@@ -244,7 +245,7 @@ export const ArtistServiceApi = {
     if (input.serviceRadius) form.append('serviceRadius', input.serviceRadius);
 
     for (const img of input.coverImages ?? []) {
-      form.append('coverImages', { uri: img.uri, name: img.name, type: 'image/jpeg' } as unknown as Blob);
+      form.append('coverImages', formFile(img.uri, img.name, 'image/jpeg'));
     }
 
     const res = await fetchApi<any>('/artist-services', {

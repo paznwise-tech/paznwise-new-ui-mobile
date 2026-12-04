@@ -1,5 +1,6 @@
 import { fetchApi } from './api';
 import { ApiResponse } from '@/types';
+import { formFile } from '@/utils/formFile';
 
 // ─────────────────────────────────────────────────────────
 // Types
@@ -117,7 +118,7 @@ export const MessageService = {
   ): Promise<UploadImageResult> {
     const form = new FormData();
     const filename = imageUri.split('/').pop() ?? 'image.jpg';
-    form.append('image', { uri: imageUri, type: mimeType, name: filename } as any);
+    form.append('image', formFile(imageUri, filename, mimeType));
     form.append('receiverId', receiverId);
 
     const res = await fetchApi<ApiResponse<UploadImageResult>>('/messages/upload', {

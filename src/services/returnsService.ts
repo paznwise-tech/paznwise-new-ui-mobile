@@ -1,4 +1,5 @@
 import { fetchApi } from './api';
+import { formFile } from '@/utils/formFile';
 
 /**
  * Returns and refunds — src/returns/returns.routes.js (clientRouter),
@@ -98,11 +99,7 @@ export const ReturnsService = {
    */
   async uploadImage(uri: string, fileName = 'evidence.jpg'): Promise<string> {
     const form = new FormData();
-    form.append('image', {
-      uri,
-      name: fileName,
-      type: 'image/jpeg',
-    } as unknown as Blob);
+    form.append('image', formFile(uri, fileName, 'image/jpeg'));
 
     const res = await fetchApi<any>('/returns/upload', {
       method: 'POST',

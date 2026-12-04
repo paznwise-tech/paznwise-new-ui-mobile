@@ -13,6 +13,7 @@ import { GoldButton } from '@/components/ui/GoldButton';
 import { ProductService } from '@/services/productService';
 import { ArtistProfileService } from '@/services/artistProfileService';
 import { ProductType, EditionType, ShippingPreference } from '@/types';
+import { formFile } from '@/utils/formFile';
 
 const STEPS = ['Photos', 'Details', 'Policies'];
 
@@ -163,7 +164,7 @@ export default function CreateProduct() {
       formData.append('productType', productType);
 
       images.forEach(img => {
-        formData.append('images', { uri: img.uri, name: img.name, type: img.type } as any);
+        formData.append('images', formFile(img.uri, img.name, img.type));
       });
 
       if (comparePrice)   formData.append('comparePrice', comparePrice);

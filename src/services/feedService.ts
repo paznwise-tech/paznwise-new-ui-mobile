@@ -1,6 +1,7 @@
 import { fetchApi } from './api';
 import { ApiResponse } from '@/types';
 import { resolveImageUrl } from '@/utils/imageUrl';
+import { formFile } from '@/utils/formFile';
 
 /**
  * Shared resolver. This used to concatenate the API base with the path and
@@ -350,10 +351,10 @@ export const FeedService = {
   async createPost(data: CreatePostData): Promise<FeedPost> {
     const formData = new FormData();
     data.images.forEach(img => {
-      formData.append('images', { uri: img.uri, name: img.name, type: img.type } as any);
+      formData.append('images', formFile(img.uri, img.name, img.type));
     });
     if (data.video) {
-      formData.append('video', { uri: data.video.uri, name: data.video.name, type: data.video.type } as any);
+      formData.append('video', formFile(data.video.uri, data.video.name, data.video.type));
     }
     if (data.title)       formData.append('title', data.title);
     if (data.description) formData.append('description', data.description);
@@ -372,7 +373,7 @@ export const FeedService = {
     const formData = new FormData();
     if (data.images) {
       data.images.forEach(img => {
-        formData.append('images', { uri: img.uri, name: img.name, type: img.type } as any);
+        formData.append('images', formFile(img.uri, img.name, img.type));
       });
     }
     if (data.title !== undefined)       formData.append('title', data.title);

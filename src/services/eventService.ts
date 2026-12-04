@@ -1,6 +1,7 @@
 import { fetchApi } from './api';
 import { resolveImageUrl, getEventFallbackImage } from '@/utils/imageUrl';
 import { Event } from '@/types';
+import { formFile } from '@/utils/formFile';
 
 interface ApiEventCity {
   id: string;
@@ -429,11 +430,7 @@ export const EventService = {
         if (v !== undefined && v !== null && v !== '') form.append(k, String(v));
       }
       const filename = data.coverUri.split('/').pop() ?? 'cover.jpg';
-      form.append('images', {
-        uri: data.coverUri,
-        type: data.coverMimeType ?? 'image/jpeg',
-        name: filename,
-      } as any);
+      form.append('images', formFile(data.coverUri, filename, data.coverMimeType ?? 'image/jpeg'));
       body = form as unknown as BodyInit;
     } else {
       body = JSON.stringify(fields);

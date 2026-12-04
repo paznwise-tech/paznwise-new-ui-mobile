@@ -1,5 +1,6 @@
 import { fetchApi} from './api';
 import { resolveImageUrl } from '@/utils/imageUrl';
+import { formFile } from '@/utils/formFile';
 
 /**
  * Organizer events and ticketing — src/organizerEvents/organizerEvents.routes.js.
@@ -220,9 +221,7 @@ export const OrganizerService = {
     form.append('ticketTiers', JSON.stringify(input.ticketTiers));
     if (input.refundPolicy) form.append('refundPolicy', input.refundPolicy);
     if (input.banner) {
-      form.append('bannerImage', {
-        uri: input.banner.uri, name: input.banner.name, type: 'image/jpeg',
-      } as unknown as Blob);
+      form.append('bannerImage', formFile(input.banner.uri, input.banner.name, 'image/jpeg'));
     }
 
     const res = await fetchApi<any>('/organizer/events', {

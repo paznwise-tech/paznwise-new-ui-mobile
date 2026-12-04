@@ -12,6 +12,7 @@ import { GoldButton } from '@/components/ui/GoldButton';
 import { ProductService } from '@/services/productService';
 import { useProductDetail } from '@/hooks/useProducts';
 import { ProductType, ProductStatus, EditionType, ShippingPreference } from '@/types';
+import { formFile } from '@/utils/formFile';
 
 type PickedImage = { uri: string; name: string; type: string; isExisting?: boolean };
 
@@ -135,7 +136,7 @@ export default function EditProduct() {
       // Only append new (non-existing) images
       const newImages = images.filter(i => !i.isExisting);
       newImages.forEach(img => {
-        formData.append('images', { uri: img.uri, name: img.name, type: img.type } as any);
+        formData.append('images', formFile(img.uri, img.name, img.type));
       });
 
       if (comparePrice)   formData.append('comparePrice', comparePrice);
