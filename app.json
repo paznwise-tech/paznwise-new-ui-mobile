@@ -8,11 +8,6 @@
     "icon": "./assets/images/icon-app.png",
     "userInterfaceStyle": "light",
     "backgroundColor": "#FFFFFF",
-    "splash": {
-      "image": "./assets/images/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#FFFFFF"
-    },
     "assetBundlePatterns": [
       "**/*"
     ],
@@ -47,7 +42,15 @@
       "expo-notifications",
       "expo-image",
       "expo-sharing",
-      "expo-splash-screen",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF",
+          "imageWidth": 200
+        }
+      ],
       "expo-status-bar"
     ],
     "scheme": "paznwise",
